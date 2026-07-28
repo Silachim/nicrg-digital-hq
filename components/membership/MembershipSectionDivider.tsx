@@ -3,24 +3,18 @@
  * NICRG Design System (NDS)
  * Membership Component
  * Component: MembershipSectionDivider
- * Version: 2.0.0
+ * Version: 3.0.0
  *
  * Purpose:
- * Separates major membership sections
- * while reinforcing the visual identity
- * of the NICRG Design System.
+ * Provides a visual divider between major
+ * membership sections while maintaining
+ * the NICRG visual identity.
  * --------------------------------------------------------
  */
 
 import SectionHeader from "@/components/ui/SectionHeader";
 
-type MembershipSectionDividerProps = {
-  badge?: string;
-  title?: string;
-  description?: string;
-  className?: string;
-};
-
+import type { MembershipSectionDividerProps } from "./types";
 export default function MembershipSectionDivider({
   badge,
   title,
@@ -28,14 +22,23 @@ export default function MembershipSectionDivider({
   className = "",
 }: MembershipSectionDividerProps) {
   return (
-    <section className={`py-20 lg:py-24 ${className}`}>
+    <section
+      className={`py-20 lg:py-24 ${className}`}
+      aria-hidden={
+        !badge &&
+        !title &&
+        !description
+      }
+    >
       {(badge || title || description) && (
-        <SectionHeader
-          badge={badge}
-          title={title ?? ""}
-          description={description}
-        />
-      )}
+  <SectionHeader
+    title={title ?? ""}
+    {...(badge ? { badge } : {})}
+    {...(description
+      ? { description }
+      : {})}
+  />
+)}
 
       <div className="mx-auto mt-14 flex max-w-5xl items-center">
         <div className="h-px flex-1 bg-gradient-to-r from-transparent via-slate-300 to-slate-300" />

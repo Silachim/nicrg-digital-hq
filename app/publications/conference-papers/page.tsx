@@ -6,7 +6,6 @@ import Button from "@/components/ui/Button";
 import {
   Presentation,
   Globe,
-  Users,
   ArrowRight,
 } from "lucide-react";
 

@@ -10,7 +10,7 @@
  *
  * --------------------------------------------------------
  */
-
+import type { PublicationCollection } from "@/components/publications/types";
 export const publications = {
   /* ======================================================
      HERO
@@ -42,83 +42,106 @@ export const publications = {
   ====================================================== */
 
   overview: {
-    badge: "Research Outputs",
+  badge: "Research Outputs",
 
-    title: "Knowledge That Creates Lasting Impact",
+  title: "Knowledge That Creates Lasting Impact",
 
-    description:
-      "NICRG develops and disseminates credible knowledge resources that bridge research, policy, innovation, and professional practice across multiple disciplines.",
+  description:
+    "NICRG develops and disseminates credible knowledge resources that bridge research, policy, innovation, and professional practice across multiple disciplines.",
 
-    categories: [
-      {
-        title: "Peer-reviewed Journals",
+  statistics: [
+    {
+      value: "250+",
+      label: "Research Publications",
+    },
 
-        description:
-          "High-quality scholarly articles published in reputable national and international academic journals.",
+    {
+      value: "50+",
+      label: "Technical Reports",
+    },
 
-        icon: "journal",
-      },
+    {
+      value: "30+",
+      label: "Research Areas",
+    },
 
-      {
-        title: "Books & Monographs",
+    {
+      value: "15+",
+      label: "Global Collaborations",
+    },
+  ],
 
-        description:
-          "Authoritative books, edited volumes, and monographs addressing emerging research and development priorities.",
+  categories: [
+    {
+      title: "Peer-reviewed Journals",
 
-        icon: "book",
-      },
+      description:
+        "High-quality scholarly articles published in reputable national and international academic journals.",
 
-      {
-        title: "Policy Briefs",
+      icon: "book",
+    },
 
-        description:
-          "Evidence-informed policy recommendations supporting governments, institutions, and development partners.",
+    {
+      title: "Books & Monographs",
 
-        icon: "policy",
-      },
+      description:
+        "Authoritative books, edited volumes, and monographs addressing emerging research and development priorities.",
 
-      {
-        title: "Technical Reports",
+      icon: "book",
+    },
 
-        description:
-          "Research reports, white papers, implementation studies, and institutional assessments.",
+    {
+      title: "Policy Briefs",
 
-        icon: "report",
-      },
+      description:
+        "Evidence-informed policy recommendations supporting governments, institutions, and development partners.",
 
-      {
-        title: "Conference Proceedings",
+      icon: "landmark",
+    },
 
-        description:
-          "Conference papers, keynote presentations, abstracts, and scholarly proceedings.",
+    {
+      title: "Technical Reports",
 
-        icon: "conference",
-      },
+      description:
+        "Research reports, white papers, implementation studies, and institutional assessments.",
 
-      {
-        title: "Educational Resources",
+      icon: "report",
+    },
 
-        description:
-          "Teaching resources, manuals, guides, toolkits, and learning materials for education and professional development.",
+    {
+      title: "Conference Proceedings",
 
-        icon: "resource",
-      },
-    ],
-  },
+      description:
+        "Conference papers, keynote presentations, abstracts, and scholarly proceedings.",
+
+      icon: "globe",
+    },
+
+    {
+      title: "Educational Resources",
+
+      description:
+        "Teaching resources, manuals, guides, toolkits, and learning materials for education and professional development.",
+
+      icon: "book",
+    },
+  ],
+},
 
   /* ======================================================
      FEATURED PUBLICATION
   ====================================================== */
 
-  featured: {
-    badge: "Featured Publication",
+ featured: {
+  badge: "Featured Publication",
 
-    title: "Highlight of the Month",
+  title: "Highlight of the Month",
 
-    description:
-      "A selection of impactful research reflecting NICRG's commitment to interdisciplinary scholarship and evidence-informed development.",
+  description:
+    "A selection of impactful research reflecting NICRG's commitment to interdisciplinary scholarship and evidence-informed development.",
 
-    publication: {
+  publications: [
+    {
       title:
         "Strengthening Evidence-Based Policymaking in Nigeria",
 
@@ -128,7 +151,8 @@ export const publications = {
       journal:
         "NICRG Policy Series",
 
-      year: "2026",
+      year:
+        "2026",
 
       summary:
         "This publication provides practical recommendations for integrating interdisciplinary research evidence into public policy formulation, implementation, monitoring, and evaluation across Nigeria.",
@@ -136,7 +160,8 @@ export const publications = {
       href:
         "/publications/evidence-based-policymaking",
     },
-  },
+  ],
+},
 
   /* ======================================================
      SEARCH
@@ -612,121 +637,89 @@ export const publications = {
      PUBLICATION COLLECTIONS
   ====================================================== */
 
-  collections: {
-    badge: "Knowledge Collections",
+ collections: {
+  badge: "Knowledge Collections",
 
-    title:
-      "Explore the NICRG Knowledge Repository",
+  title:
+    "Explore the NICRG Knowledge Repository",
 
-    description:
-      "Our institutional repository organizes publications into curated collections, making it easier for researchers, educators, policymakers, and development partners to discover high-quality knowledge resources.",
+  description:
+    "Our institutional repository organizes publications into curated collections, making it easier for researchers, educators, policymakers, and development partners to discover high-quality knowledge resources.",
 
-    collections: [
-      {
-        title: "Books & Monographs",
+  collections: [
+    {
+      title: "Books & Monographs",
+      description:
+        "Scholarly books and monographs that provide comprehensive treatment of important educational, social, and development issues.",
+      total: "12 Collections",
+      icon: "books",
+      href: "/publications/books",
+    },
 
-        description:
-          "Scholarly books and monographs that provide comprehensive treatment of important educational, social, and development issues.",
+    {
+      title: "Journal Articles",
+      description:
+        "Peer-reviewed scholarly articles published in reputable national and international academic journals.",
+      total: "150+ Articles",
+      icon: "journals",
+      href: "/publications/journals",
+    },
 
-        total: "12 Collections",
+    {
+      title: "Technical Reports",
+      description:
+        "Research reports, technical documentation, implementation studies, and institutional evidence supporting practice and policy.",
+      total: "40 Reports",
+      icon: "reports",
+      href: "/publications/reports",
+    },
 
-        icon: "books",
+    {
+      title: "Policy Briefs",
+      description:
+        "Evidence summaries prepared to inform educational leaders, policymakers, governments, and development organizations.",
+      total: "25 Briefs",
+      icon: "policy",
+      href: "/publications/policy-briefs",
+    },
 
-        href: "/publications/books",
-      },
+    {
+      title: "Conference Proceedings",
+      description:
+        "Papers, presentations, and proceedings presented at national and international academic conferences.",
+      total: "35 Proceedings",
+      icon: "proceedings",
+      href: "/publications/conferences",
+    },
 
-      {
-        title: "Journal Articles",
+    {
+      title: "Theses & Dissertations",
+      description:
+        "Graduate research outputs that contribute new knowledge to curriculum studies, education, and interdisciplinary scholarship.",
+      total: "18 Studies",
+      icon: "theses",
+      href: "/publications/theses",
+    },
 
-        description:
-          "Peer-reviewed scholarly articles published in reputable national and international academic journals.",
+    {
+      title: "Educational Resources",
+      description:
+        "Open educational resources, teaching guides, curriculum materials, manuals, and learning toolkits.",
+      total: "60 Resources",
+      icon: "resources",
+      href: "/publications/resources",
+    },
 
-        total: "150+ Articles",
-
-        icon: "journals",
-
-        href: "/publications/journals",
-      },
-
-      {
-        title: "Technical Reports",
-
-        description:
-          "Research reports, technical documentation, implementation studies, and institutional evidence supporting practice and policy.",
-
-        total: "40 Reports",
-
-        icon: "reports",
-
-        href: "/publications/reports",
-      },
-
-      {
-        title: "Policy Briefs",
-
-        description:
-          "Evidence summaries prepared to inform educational leaders, policymakers, governments, and development organizations.",
-
-        total: "25 Briefs",
-
-        icon: "policy",
-
-        href: "/publications/policy-briefs",
-      },
-
-      {
-        title: "Conference Proceedings",
-
-        description:
-          "Papers, presentations, and proceedings presented at national and international academic conferences.",
-
-        total: "35 Proceedings",
-
-        icon: "proceedings",
-
-        href: "/publications/conferences",
-      },
-
-      {
-        title: "Theses & Dissertations",
-
-        description:
-          "Graduate research outputs that contribute new knowledge to curriculum studies, education, and interdisciplinary scholarship.",
-
-        total: "18 Studies",
-
-        icon: "theses",
-
-        href: "/publications/theses",
-      },
-
-      {
-        title: "Educational Resources",
-
-        description:
-          "Open educational resources, teaching guides, curriculum materials, manuals, and learning toolkits.",
-
-        total: "60 Resources",
-
-        icon: "resources",
-
-        href: "/publications/resources",
-      },
-
-      {
-        title: "Magazine & Newsletter",
-
-        description:
-          "Institutional magazines, newsletters, research updates, and knowledge communication publications.",
-
-        total: "20 Editions",
-
-        icon: "magazines",
-
-        href: "/publications/newsletter",
-      },
-    ],
-  },
+    {
+      title: "Magazine & Newsletter",
+      description:
+        "Institutional magazines, newsletters, research updates, and knowledge communication publications.",
+      total: "20 Editions",
+      icon: "magazines",
+      href: "/publications/newsletter",
+    },
+  ] satisfies readonly PublicationCollection[],
+},
 
   /* ======================================================
      PUBLICATION TIMELINE

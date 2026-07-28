@@ -125,9 +125,20 @@ export const contact = {
     },
   ],
 
-  cta: {
-    title: "Let's Advance Research That Matters",
+   cta: {
+    title: "Let's Build the Future Together",
+
     description:
-      "Whether your interest is research, policy, education, innovation, or national development, NICRG welcomes meaningful collaborations that generate knowledge for societal impact.",
+      "Whether you are a researcher, institution, policymaker, student, development partner, or organization, we would be delighted to hear from you.",
+
+    primaryButton: {
+      label: "Send an Enquiry",
+      href: "/contact",
+    },
+
+    secondaryButton: {
+      label: "Join NICRG",
+      href: "/membership/apply",
+    },
   },
 };

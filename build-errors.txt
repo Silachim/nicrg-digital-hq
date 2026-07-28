@@ -1,0 +1,25 @@
+
+> nicrg-digital-hq@0.1.0 build
+> next build
+
+▲ Next.js 16.2.10 (Turbopack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 7.9s
+  Running TypeScript ...
+Failed to type check.
+
+./components/research/ResearchDashboard.tsx:10:7
+Type error: Type '{ value: number; title: string; category: string; status: string; }[]' is not assignable to type 'readonly DashboardMetric[]'.
+  Type '{ value: number; title: string; category: string; status: string; }' is not assignable to type 'DashboardMetric'.
+    Types of property 'status' are incompatible.
+      Type 'string' is not assignable to type 'DashboardStatus'.
+
+  [90m 8 |[0m       title={research.dashboard.title}
+  [90m 9 |[0m       description={research.dashboard.description}
+[31m[1m>[0m [90m10 |[0m       metrics={research.dashboard.metrics}
+  [90m   |[0m       [31m[1m^[0m
+  [90m11 |[0m       indicators={research.dashboard.indicators}
+  [90m12 |[0m       outlook={research.dashboard.outlook}
+  [90m13 |[0m       footer={research.dashboard.footer}
+Next.js build worker exited with code: 1 and signal: null

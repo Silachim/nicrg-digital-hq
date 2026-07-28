@@ -1,14 +1,29 @@
 import { ReactNode } from "react";
 
-type CardVariant =
-  | "default"
-  | "outlined"
-  | "elevated"
-  | "feature"
-  | "metric"
-  | "executive"
-  | "glass"
-  | "interactive";
+const variants = {
+  default: "bg-white",
+
+  outlined: "bg-white",
+
+  elevated: "bg-white",
+
+  feature: "bg-white",
+
+  metric: "bg-gradient-to-br from-white to-slate-50",
+
+  executive: "bg-slate-900 text-white",
+
+  dashboard:
+    "bg-white border border-slate-200",
+
+  glass:
+    "bg-white/70 backdrop-blur-xl",
+
+  interactive:
+    "bg-white cursor-pointer",
+} as const;
+
+type CardVariant = keyof typeof variants;
 
 type Padding =
   | "none"
@@ -65,32 +80,6 @@ export default function Card({
 
   bordered = true,
 }: CardProps) {
-  const variants = {
-    default:
-      "bg-white",
-
-    outlined:
-      "bg-white",
-
-    elevated:
-      "bg-white",
-
-    feature:
-      "bg-white",
-
-    metric:
-      "bg-gradient-to-br from-white to-slate-50",
-
-    executive:
-      "bg-slate-900 text-white",
-
-    glass:
-      "bg-white/70 backdrop-blur-xl",
-
-    interactive:
-      "bg-white cursor-pointer",
-  };
-
   const paddingMap = {
     none: "p-0",
 

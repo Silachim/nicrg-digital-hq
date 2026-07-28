@@ -4,11 +4,11 @@ import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
 
 import {
-  FileClock,
   Lightbulb,
   FlaskConical,
   ArrowRight,
 } from "lucide-react";
+
 
 const papers = [
   "Research in Progress",
@@ -18,6 +18,7 @@ const papers = [
   "Pilot Studies",
   "Emerging Ideas",
 ];
+
 
 export default function WorkingPapersPage() {
   return (
@@ -30,12 +31,14 @@ export default function WorkingPapersPage() {
         />
       </Section>
 
+
       <Section background="white">
         <SectionHeader
           badge="Research Pipeline"
           title="Ideas Under Development"
           description="Working papers provide early access to emerging research while encouraging scholarly dialogue."
         />
+
 
         <div className="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
           {papers.map((item) => (
@@ -54,23 +57,33 @@ export default function WorkingPapersPage() {
         </div>
       </Section>
 
+
       <Section background="slate">
         <div className="text-center">
+
           <Lightbulb className="mx-auto h-16 w-16 text-emerald-700" />
+
 
           <h2 className="mt-8 text-4xl font-bold">
             From Ideas to Impact
           </h2>
+
 
           <p className="mx-auto mt-6 max-w-3xl leading-8 text-slate-600">
             Working papers accelerate knowledge exchange while strengthening
             future peer-reviewed scholarship.
           </p>
 
-          <Button href="/publications" className="mt-10">
+
+          <Button
+            href="/publications"
+            className="mt-10"
+          >
             View Repository
+
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
+
         </div>
       </Section>
     </>

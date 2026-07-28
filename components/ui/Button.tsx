@@ -16,26 +16,32 @@ type ButtonSize =
   | "md"
   | "lg";
 
-type ButtonProps = {
+export type ButtonProps = {
   children: ReactNode;
 
-  href?: string;
+  href?: string | undefined;
 
-  onClick?: () => void;
+  onClick?: (() => void) | undefined;
 
-  variant?: ButtonVariant;
+  type?: "button" | "submit" | "reset" | undefined;
 
-  size?: ButtonSize;
+  target?: string | undefined;
 
-  className?: string;
+  rel?: string | undefined;
 
-  fullWidth?: boolean;
+  variant?: ButtonVariant | undefined;
 
-  disabled?: boolean;
+  size?: ButtonSize | undefined;
 
-  icon?: LucideIcon;
+  className?: string | undefined;
 
-  iconPosition?: "left" | "right";
+  fullWidth?: boolean | undefined;
+
+  disabled?: boolean | undefined;
+
+  icon?: LucideIcon | undefined;
+
+  iconPosition?: "left" | "right" | undefined;
 };
 
 export default function Button({
@@ -44,6 +50,12 @@ export default function Button({
   href,
 
   onClick,
+
+  type = "button",
+
+  target,
+
+  rel,
 
   variant = "primary",
 
@@ -125,7 +137,12 @@ export default function Button({
 
   if (href) {
     return (
-      <Link href={href} className={classes}>
+      <Link
+        href={href}
+        target={target}
+        rel={rel}
+        className={classes}
+      >
         {content}
       </Link>
     );
@@ -133,6 +150,7 @@ export default function Button({
 
   return (
     <button
+      type={type}
       onClick={onClick}
       disabled={disabled}
       className={classes}

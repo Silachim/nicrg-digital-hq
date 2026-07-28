@@ -17,7 +17,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
-
+import type { MembershipApplicationProps } from "./types";
 import {
   ClipboardCheck,
   Clock3,
@@ -25,23 +25,6 @@ import {
   ArrowRight,
   Download,
 } from "lucide-react";
-
-type MembershipApplicationProps = {
-  badge: string;
-  title: string;
-  description: string;
-
-  status: string;
-  processingTime: string;
-
-  requirements: string[];
-
-  primaryButton: string;
-  primaryHref: string;
-
-  secondaryButton?: string;
-  secondaryHref?: string;
-};
 
 export default function MembershipApplication({
   badge,
@@ -79,7 +62,6 @@ export default function MembershipApplication({
 
                   <p className="mt-3 flex items-center gap-2 text-slate-600">
                     <Clock3 className="h-5 w-5 text-emerald-700" />
-
                     Processing Time: {processingTime}
                   </p>
                 </div>
@@ -114,7 +96,7 @@ export default function MembershipApplication({
 
               <p className="mt-5 leading-8 text-slate-600">
                 Complete your membership application and become part of
-                Nigeria's growing interdisciplinary research community.
+                Nigeria&apos;s growing interdisciplinary research community.
               </p>
 
               <div className="mt-10 space-y-4">
@@ -124,7 +106,6 @@ export default function MembershipApplication({
                   className="w-full justify-center"
                 >
                   {primaryButton}
-
                   <ArrowRight className="h-4 w-4" />
                 </Button>
 
@@ -135,7 +116,6 @@ export default function MembershipApplication({
                     className="w-full justify-center"
                   >
                     {secondaryButton}
-
                     <Download className="h-4 w-4" />
                   </Button>
                 )}

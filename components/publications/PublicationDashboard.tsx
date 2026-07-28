@@ -1,17 +1,9 @@
 import ExecutiveDashboard from "@/components/dashboard/ExecutiveDashboard";
 
-type PublicationsDashboardProps = {
-  badge: string;
-  title: string;
-  description: string;
-  metrics: any[];
-  indicators: any[];
-  outlook: any;
-  footer: any;
-};
+import type { ExecutiveDashboardProps } from "@/components/dashboard/types";
 
 export default function PublicationsDashboard(
-  props: PublicationsDashboardProps
+  props: ExecutiveDashboardProps
 ) {
   return (
     <ExecutiveDashboard

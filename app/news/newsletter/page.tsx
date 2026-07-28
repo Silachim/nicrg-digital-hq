@@ -53,13 +53,13 @@ export default function NewsletterPage() {
         </div>
       </Section>
 
-      <Section background="gray">
-        <SectionHeader
-          badge="Coming Soon"
-          title="Newsletter Subscription"
-          description="Newsletter subscriptions will be available during the next platform release."
-        />
-      </Section>
+      <Section background="slate">
+  <SectionHeader
+    badge="Coming Soon"
+    title="Newsletter Subscription"
+    description="Newsletter subscriptions will be available during the next platform release."
+  />
+</Section>
     </>
   );
 }

@@ -49,7 +49,7 @@ export default function MembershipOverview({
           opportunity to become part of a collaborative community committed to
           advancing interdisciplinary research, strengthening institutions,
           promoting innovation, informing policy, and creating meaningful
-          solutions to Nigeria's development challenges. Every member
+          solutions to Nigeria&apos;s development challenges. Every member
           contributes unique knowledge, experience, and perspectives that enrich
           our collective mission.
         </p>

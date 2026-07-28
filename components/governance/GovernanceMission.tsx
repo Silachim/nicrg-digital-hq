@@ -45,9 +45,8 @@ type GovernanceMissionProps = {
   badge: string;
   title: string;
   description: string;
-  principles: Principle[];
+  principles: readonly Principle[];
 };
-
 const icons = [
   ShieldCheck,
   Eye,

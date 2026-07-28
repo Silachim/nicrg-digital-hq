@@ -28,12 +28,9 @@ type Policy = {
 
 type GovernancePoliciesProps = {
   badge: string;
-
   title: string;
-
   description: string;
-
-  policies: Policy[];
+  policies: readonly Policy[];
 };
 
 export default function GovernancePolicies({

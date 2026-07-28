@@ -1,12 +1,15 @@
+import type { DashboardColor } from "./types";
+
 type ProgressBarProps = {
   value: number;
   label?: string;
-  color?: "emerald" | "blue" | "purple" | "amber" | "rose";
+  color?: DashboardColor;
   className?: string;
 };
 
-const colorStyles = {
+const colorStyles: Record<DashboardColor, string> = {
   emerald: "bg-emerald-600",
+  green: "bg-green-600",
   blue: "bg-blue-600",
   purple: "bg-purple-600",
   amber: "bg-amber-500",
@@ -19,7 +22,6 @@ export default function ProgressBar({
   color = "emerald",
   className = "",
 }: ProgressBarProps) {
-  // Keep values within range
   const percentage = Math.max(0, Math.min(value, 100));
 
   return (
@@ -39,9 +41,7 @@ export default function ProgressBar({
       <div className="h-3 w-full overflow-hidden rounded-full bg-slate-200">
         <div
           className={`h-full rounded-full transition-all duration-700 ease-out ${colorStyles[color]}`}
-          style={{
-            width: `${percentage}%`,
-          }}
+          style={{ width: `${percentage}%` }}
         />
       </div>
     </div>

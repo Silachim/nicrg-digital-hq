@@ -55,9 +55,9 @@ const clusters = [
 export default function ResearchClusters() {
   return (
     <Section
-  background="white"
-  decoration={<NetworkBackground />}
->
+      background="white"
+      decoration={<NetworkBackground />}
+    >
       <SectionHeader
         badge="Research Clusters"
         title="Research Organized Around National Priorities"
@@ -66,7 +66,7 @@ export default function ResearchClusters() {
 
       <div className="mx-auto mt-8 max-w-4xl text-center">
         <p className="text-lg leading-8 text-slate-600">
-          Our interdisciplinary research is organized around Nigeria's most
+          Our interdisciplinary research is organized around Nigeria&apos;s most
           pressing development priorities, ensuring that knowledge generation
           leads to practical solutions with measurable impact.
         </p>

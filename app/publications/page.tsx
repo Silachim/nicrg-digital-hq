@@ -21,7 +21,6 @@ import {
   PublicationSearch,
   PublicationFilters,
   PublicationCollections,
-  PublicationStatistics,
   PublicationImpact,
   PublicationTimeline,
   PublicationCTA,
@@ -31,14 +30,13 @@ import {
   PublicationDownloads,
   PublicationResearchArea,
   PublicationRelated,
+  PublicationStatisticsSection,
 } from "@/components/publications";
 
 import { publications } from "@/content";
 
 export default function PublicationsPage() {
-  console.log(publications.statistics);
-console.log(publications.statistics.statistics);
-    return (
+  return (
     <>
       {/* Hero */}
 
@@ -50,23 +48,25 @@ console.log(publications.statistics.statistics);
         secondaryButton={publications.hero.secondaryButton}
       />
 
+
       {/* Overview */}
 
       <PublicationOverview
         badge={publications.overview.badge}
         title={publications.overview.title}
         description={publications.overview.description}
-        categories={publications.overview.categories}
+        statistics={publications.overview.statistics}
       />
+
 
       {/* Featured Publication */}
 
-      <PublicationFeatured
-        badge={publications.featured.badge}
-        title={publications.featured.title}
-        description={publications.featured.description}
-        publication={publications.featured.publication}
-      />
+<PublicationFeatured
+  badge={publications.featured.badge}
+  title={publications.featured.title}
+  description={publications.featured.description}
+  publications={publications.featured.publications}
+/>
 
       {/* Repository Search */}
 
@@ -74,11 +74,13 @@ console.log(publications.statistics.statistics);
         placeholder={publications.search.placeholder}
       />
 
+
       {/* Filters */}
 
       <PublicationFilters
         filters={publications.filters}
       />
+
 
       {/* Publication Library */}
 
@@ -89,6 +91,7 @@ console.log(publications.statistics.statistics);
         publications={publications.library.publications}
       />
 
+
       {/* Collections */}
 
       <PublicationCollections
@@ -98,13 +101,15 @@ console.log(publications.statistics.statistics);
         collections={publications.collections.collections}
       />
 
-      {/* Publication Metrics */}
+
+      {/* Metrics */}
 
       <PublicationMetrics
-    title={publications.metrics.title}
-    description={publications.metrics.description}
-    metrics={publications.metrics.metrics}
-/>
+        title={publications.metrics.title}
+        description={publications.metrics.description}
+        metrics={publications.metrics.metrics}
+      />
+
 
       {/* Featured Author */}
 
@@ -117,6 +122,7 @@ console.log(publications.statistics.statistics);
         href={publications.author.href}
       />
 
+
       {/* Citation */}
 
       <PublicationCitation
@@ -126,11 +132,13 @@ console.log(publications.statistics.statistics);
         doi={publications.citation.doi}
       />
 
+
       {/* Downloads */}
 
       <PublicationDownloads
         files={publications.downloads.files}
       />
+
 
       {/* Research Area */}
 
@@ -139,6 +147,7 @@ console.log(publications.statistics.statistics);
         description={publications.researchArea.description}
         keywords={publications.researchArea.keywords}
       />
+
 
       {/* Related Publications */}
 
@@ -149,14 +158,16 @@ console.log(publications.statistics.statistics);
         publications={publications.related.publications}
       />
 
+
       {/* Institutional Statistics */}
 
-      <PublicationStatistics
-        badge={publications.statistics.badge}
-        title={publications.statistics.title}
-        description={publications.statistics.description}
-        statistics={publications.statistics.statistics}
-      />
+      <PublicationStatisticsSection
+  badge={publications.statistics.badge}
+  title={publications.statistics.title}
+  description={publications.statistics.description}
+  statistics={publications.statistics.statistics}
+/>
+
 
       {/* Research Impact */}
 
@@ -167,6 +178,7 @@ console.log(publications.statistics.statistics);
         statistics={publications.impact.statistics}
       />
 
+
       {/* Timeline */}
 
       <PublicationTimeline
@@ -175,6 +187,7 @@ console.log(publications.statistics.statistics);
         description={publications.timeline.description}
         items={publications.timeline.items}
       />
+
 
       {/* CTA */}
 

@@ -1,13 +1,11 @@
 import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Card from "@/components/ui/Card";
-import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 
 import {
   BookOpen,
   Library,
-  GraduationCap,
   ArrowRight,
 } from "lucide-react";
 
@@ -23,6 +21,8 @@ const collections = [
 export default function BooksPage() {
   return (
     <>
+      {/* Hero */}
+
       <Section background="emerald">
         <SectionHeader
           badge="Knowledge Hub"
@@ -30,6 +30,8 @@ export default function BooksPage() {
           description="NICRG publishes scholarly books, institutional monographs, edited volumes, textbooks, and evidence-based reference materials that contribute to academic excellence and national development."
         />
       </Section>
+
+      {/* Collections */}
 
       <Section background="white">
         <SectionHeader
@@ -55,6 +57,8 @@ export default function BooksPage() {
           ))}
         </div>
       </Section>
+
+      {/* Publishing Vision CTA */}
 
       <Section background="slate">
         <SectionHeader

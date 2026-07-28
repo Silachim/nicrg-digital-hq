@@ -6,21 +6,7 @@
  * Content source for the Membership page.
  * --------------------------------------------------------
  */
-
-import {
-  Users,
-  GraduationCap,
-  Briefcase,
-  Building2,
-  Globe,
-  HeartHandshake,
-  BookOpen,
-  Network,
-  Lightbulb,
-  FileText,
-  Award,
-  Landmark,
-} from "lucide-react";
+import type { MembershipBenefitsProps } from "@/components/membership/types";
 
 /* ======================================================
    HERO
@@ -231,7 +217,6 @@ export const membershipCategories = {
 /* ======================================================
    BENEFITS
 ====================================================== */
-
 export const membershipBenefits = {
   badge: "Member Benefits",
 
@@ -247,35 +232,30 @@ export const membershipBenefits = {
         "Connect with researchers and professionals across disciplines.",
       icon: "network",
     },
-
     {
       title: "Knowledge Resources",
       description:
         "Access publications, seminars, workshops, and research resources.",
       icon: "book",
     },
-
     {
       title: "Professional Recognition",
       description:
         "Strengthen your professional profile through active engagement.",
       icon: "award",
     },
-
     {
       title: "Innovation",
       description:
         "Participate in projects that generate innovative solutions for society.",
       icon: "lightbulb",
     },
-
     {
       title: "Policy Engagement",
       description:
         "Support evidence-informed decision-making and national development.",
       icon: "landmark",
     },
-
     {
       title: "Publications",
       description:
@@ -283,8 +263,7 @@ export const membershipBenefits = {
       icon: "file",
     },
   ],
-};
-
+} satisfies MembershipBenefitsProps;
 /* ======================================================
    APPLICATION JOURNEY
 ====================================================== */
@@ -396,6 +375,8 @@ export const membershipApplication = {
   ],
 
   primaryButton: "Apply for Membership",
+  primaryHref: "/membership/apply",
 
   secondaryButton: "Download Membership Guide",
+  secondaryHref: "/downloads/NICRG-Membership-Guide.pdf",
 };

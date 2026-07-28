@@ -3,7 +3,7 @@
  * NICRG Design System (NDS)
  * Programmes Component
  * Component: ProgrammesCallout
- * Version: 2.0.0
+ * Version: 3.0.0
  *
  * Purpose:
  * Highlights a strategic institutional
@@ -22,9 +22,15 @@ type ProgrammesCalloutProps = {
 
   description: string;
 
-  primaryButton: string;
+  primaryButton: {
+    label: string;
+    href: string;
+  };
 
-  secondaryButton: string;
+  secondaryButton: {
+    label: string;
+    href: string;
+  };
 };
 
 export default function ProgrammesCallout({
@@ -37,6 +43,7 @@ export default function ProgrammesCallout({
   return (
     <Section background="emerald">
       <div className="mx-auto max-w-5xl rounded-3xl bg-emerald-700 px-8 py-16 text-center text-white shadow-xl">
+
         <span className="inline-flex rounded-full bg-white/15 px-4 py-2 text-sm font-semibold uppercase tracking-[0.2em]">
           {badge}
         </span>
@@ -50,14 +57,24 @@ export default function ProgrammesCallout({
         </p>
 
         <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
-          <Button variant="primary">
-            {primaryButton}
+
+          <Button
+            href={primaryButton.href}
+            variant="primary"
+          >
+            {primaryButton.label}
           </Button>
 
-          <Button variant="secondary">
-            {secondaryButton}
+
+          <Button
+            href={secondaryButton.href}
+            variant="secondary"
+          >
+            {secondaryButton.label}
           </Button>
+
         </div>
+
       </div>
     </Section>
   );

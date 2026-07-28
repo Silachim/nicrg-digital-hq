@@ -3,60 +3,61 @@
  * NICRG Design System (NDS)
  * Governance Component
  * Component: GovernanceFramework
- * Version: 2.0.0
+ * Version: 3.0.0
  *
  * Purpose:
- * Presents the governance philosophy
- * that guides NICRG's leadership,
- * decision-making, and institutional
- * accountability.
+ * Introduces NICRG's governance framework.
  * --------------------------------------------------------
  */
 
 import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Card from "@/components/ui/Card";
-import Badge from "@/components/ui/Badge";
 
 import {
   ShieldCheck,
-  Scale,
-  Eye,
-  Users,
   Landmark,
-  Lightbulb,
+  Scale,
+  Users,
 } from "lucide-react";
-
-type Principle = {
-  title: string;
-
-  description: string;
-};
 
 type GovernanceFrameworkProps = {
   badge: string;
-
   title: string;
-
   description: string;
-
-  principles: Principle[];
 };
 
-const icons = [
-  ShieldCheck,
-  Eye,
-  Scale,
-  Landmark,
-  Users,
-  Lightbulb,
+const highlights = [
+  {
+    title: "Strategic Governance",
+    description:
+      "Provides institutional direction through transparent leadership, accountability, and long-term planning.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Ethical Leadership",
+    description:
+      "Ensures integrity, responsible stewardship, and compliance across all institutional activities.",
+    icon: Scale,
+  },
+  {
+    title: "Institutional Accountability",
+    description:
+      "Defines reporting structures, oversight mechanisms, and performance monitoring.",
+    icon: Landmark,
+  },
+  {
+    title: "Collaborative Decision-Making",
+    description:
+      "Encourages inclusive participation from leadership, committees, members, and partners.",
+    icon: Users,
+  },
 ];
 
 export default function GovernanceFramework({
   badge,
   title,
   description,
-  principles,
 }: GovernanceFrameworkProps) {
   return (
     <Section background="white">
@@ -66,38 +67,22 @@ export default function GovernanceFramework({
         description={description}
       />
 
-      <div className="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-        {(principles ?? []).map((principle, index) => {
-          const Icon =
-            icons[index % icons.length];
-console.log("GovernanceFramework props:", {
-  badge,
-  title,
-  description,
-  principles,
-});
+      <div className="mt-16 grid gap-8 md:grid-cols-2">
+        {highlights.map((item) => {
+          const Icon = item.icon;
+
           return (
-            <Card
-              key={principle.title}
-              className="h-full"
-            >
+            <Card key={item.title}>
               <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
                 <Icon className="h-8 w-8" />
               </div>
 
-              <Badge
-                variant="primary"
-                className="mt-6"
-              >
-                Governance Principle
-              </Badge>
-
-              <h3 className="mt-5 text-2xl font-bold text-slate-900">
-                {principle.title}
+              <h3 className="mt-6 text-2xl font-bold text-slate-900">
+                {item.title}
               </h3>
 
-              <p className="mt-5 leading-8 text-slate-600">
-                {principle.description}
+              <p className="mt-4 leading-8 text-slate-600">
+                {item.description}
               </p>
             </Card>
           );

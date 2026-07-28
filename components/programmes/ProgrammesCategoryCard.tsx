@@ -20,16 +20,16 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-type ProgrammesCategoryCardProps = {
+export type ProgrammesCategoryCardProps = {
   title: string;
 
   description: string;
 
-  icon?: ReactNode;
+  href?: string | undefined;
 
-  href?: string;
+  icon?: ReactNode | undefined;
 
-  className?: string;
+  className?: string | undefined;
 };
 
 export default function ProgrammesCategoryCard({

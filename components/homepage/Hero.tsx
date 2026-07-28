@@ -7,15 +7,13 @@ export default function Hero() {
       {/* Background Decorations */}
       <div className="absolute inset-0">
         <div className="absolute left-20 top-24 h-64 w-64 rounded-full bg-emerald-100 blur-3xl opacity-50" />
-        <div className="absolute right-20 bottom-20 h-72 w-72 rounded-full bg-blue-100 blur-3xl opacity-50" />
+        <div className="absolute bottom-20 right-20 h-72 w-72 rounded-full bg-blue-100 blur-3xl opacity-50" />
 
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f020_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f020_1px,transparent_1px)] bg-[size:48px_48px]" />
       </div>
 
       <Container className="relative flex min-h-[85vh] items-center py-24">
-
         <div className="max-w-4xl">
-
           <span className="inline-flex rounded-full bg-emerald-100 px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700">
             Research • Policy • Innovation
           </span>
@@ -28,11 +26,10 @@ export default function Hero() {
             The Nigerian Interdisciplinary Critical Research Group (NICRG)
             advances evidence-informed research, public policy,
             innovation, and interdisciplinary collaboration to solve
-            Nigeria's most pressing development challenges.
+            Nigeria&apos;s most pressing development challenges.
           </p>
 
           <div className="mt-10 flex flex-wrap gap-4">
-
             <Button>
               Explore Research
             </Button>
@@ -40,11 +37,9 @@ export default function Hero() {
             <Button variant="secondary">
               Explore Frameworks
             </Button>
-
           </div>
 
           <div className="mt-16 flex flex-wrap gap-10">
-
             <div>
               <h3 className="text-3xl font-bold text-[#112B45]">8</h3>
               <p className="text-sm uppercase tracking-wider">
@@ -65,11 +60,8 @@ export default function Hero() {
                 Evidence Driven
               </p>
             </div>
-
           </div>
-
         </div>
-
       </Container>
     </section>
   );

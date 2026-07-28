@@ -98,7 +98,7 @@ export default function LeadershipPage() {
         </div>
       </Section>
 
-      <Section background="gray">
+      <Section background="slate">
         <SectionHeader
           badge="Advisory Bodies"
           title="Institutional Governance Structure"

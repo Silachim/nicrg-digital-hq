@@ -58,3 +58,4 @@ export { default as PublicationStatistics } from "./PublicationStatistics";
 export { default as PublicationImpact } from "./PublicationImpact";
 
 export { default as PublicationCollections } from "./PublicationCollections";
+export { default as PublicationStatisticsSection } from "./PublicationStatisticsSection";

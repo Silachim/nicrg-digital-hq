@@ -52,8 +52,8 @@ export default function PageTemplate({
 
       {showPageNavigation && (
         <PageNavigation
-          previous={previous}
-          next={next}
+          {...(previous ? { previous } : {})}
+          {...(next ? { next } : {})}
           related={related}
         />
       )}

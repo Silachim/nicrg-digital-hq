@@ -3,24 +3,26 @@
  * NICRG Design System (NDS)
  * Programmes Component
  * Component: ProgrammesMetricCard
- * Version: 1.0.0
+ * Version: 1.1.0
  *
  * Purpose:
- * Displays a programme KPI or impact metric.
+ * Displays programme statistics,
+ * performance indicators,
+ * and institutional metrics.
  *
  * --------------------------------------------------------
  */
 
 import Card from "@/components/ui/Card";
 
-type ProgrammesMetricCardProps = {
+export type ProgrammesMetricCardProps = {
   value: string | number;
 
   label: string;
 
-  description?: string;
+  description?: string | undefined;
 
-  className?: string;
+  className?: string | undefined;
 };
 
 export default function ProgrammesMetricCard({
@@ -30,17 +32,17 @@ export default function ProgrammesMetricCard({
   className = "",
 }: ProgrammesMetricCardProps) {
   return (
-    <Card className={`text-center h-full ${className}`}>
-      <p className="text-5xl font-extrabold text-emerald-700">
+    <Card className={`text-center ${className}`}>
+      <div className="text-4xl font-extrabold text-emerald-700">
         {value}
-      </p>
+      </div>
 
-      <h3 className="mt-5 text-xl font-bold text-slate-900">
+      <h3 className="mt-4 text-xl font-bold text-slate-900">
         {label}
       </h3>
 
       {description && (
-        <p className="mt-4 leading-7 text-slate-600">
+        <p className="mt-3 leading-7 text-slate-600">
           {description}
         </p>
       )}

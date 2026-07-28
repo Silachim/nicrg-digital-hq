@@ -10,7 +10,7 @@ export default function QuoteBlock({
   return (
     <blockquote className="mx-auto max-w-4xl rounded-3xl border-l-4 border-emerald-600 bg-slate-50 p-10">
       <p className="text-2xl italic leading-10 text-slate-700">
-        "{quote}"
+        &ldquo;{quote}&rdquo;
       </p>
 
       {author && (

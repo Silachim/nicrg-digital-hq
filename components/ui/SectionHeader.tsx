@@ -1,8 +1,8 @@
 import { ReactNode } from "react";
 import Badge from "./Badge";
 
-type SectionHeaderProps = {
-  badge?: string;
+export type SectionHeaderProps = {
+  badge?: string | undefined;
 
   badgeVariant?:
     | "primary"
@@ -13,23 +13,24 @@ type SectionHeaderProps = {
     | "neutral"
     | "outline"
     | "research"
-    | "executive";
+    | "executive"
+    | undefined;
 
   title: ReactNode;
 
-  description?: ReactNode;
+  description?: ReactNode | undefined;
 
-  align?: "left" | "center";
+  align?: "left" | "center" | undefined;
 
-  maxWidth?: "md" | "lg" | "xl";
+  maxWidth?: "md" | "lg" | "xl" | undefined;
 
-  divider?: boolean;
+  divider?: boolean | undefined;
 
-  eyebrow?: ReactNode;
+  eyebrow?: ReactNode | undefined;
 
-  action?: ReactNode;
+  action?: ReactNode | undefined;
 
-  className?: string;
+  className?: string | undefined;
 };
 
 export default function SectionHeader({

@@ -4,9 +4,6 @@ import Card from "@/components/ui/Card";
 
 import {
   HeartHandshake,
-  GraduationCap,
-  BookOpen,
-  Building2,
 } from "lucide-react";
 
 const priorities = [

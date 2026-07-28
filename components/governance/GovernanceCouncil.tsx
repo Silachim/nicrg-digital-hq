@@ -3,21 +3,14 @@
  * NICRG Design System (NDS)
  * Governance Component
  * Component: GovernanceCouncil
- * Version: 2.0.0
+ * Version: 3.0.0
  *
  * Purpose:
- * Presents NICRG's Governing Council,
- * Board of Trustees, Executive Council,
- * or Advisory Council.
+ * Displays NICRG's Governing Council,
+ * Executive Council, Board of Trustees,
+ * and Advisory Council.
  *
- * Used In:
- * • Governance
- * • Institutional Profile
- * • Annual Reports
- * • Leadership Directory
- *
- * Author:
- * NICRG Digital HQ
+ * Uses centralized shared types.
  * --------------------------------------------------------
  */
 
@@ -28,38 +21,10 @@ import GovernanceCouncilCard from "./GovernanceCouncilCard";
 
 import { UserRound } from "lucide-react";
 
-type CouncilMember = {
-  name: string;
-
-  position: string;
-
-  department?: string;
-
-  biography: string;
-
-  status?:
-    | "Chair"
-    | "Vice Chair"
-    | "Member"
-    | "Executive"
-    | "Advisor";
-
-  image?: React.ReactNode;
-
-  href?: string;
-
-  buttonLabel?: string;
-};
-
-type GovernanceCouncilProps = {
-  badge: string;
-
-  title: string;
-
-  description: string;
-
-  members: CouncilMember[];
-};
+import type {
+  CouncilMember,
+  GovernanceCouncilProps,
+} from "./types";
 
 export default function GovernanceCouncil({
   badge,
@@ -79,7 +44,7 @@ export default function GovernanceCouncil({
       />
 
       <div className="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-        {members.map((member) => (
+        {members.map((member: CouncilMember) => (
           <GovernanceCouncilCard
             key={member.name}
             name={member.name}
@@ -94,8 +59,7 @@ export default function GovernanceCouncil({
             }
             href={member.href}
             buttonLabel={
-              member.buttonLabel ??
-              "View Profile"
+              member.buttonLabel ?? "View Profile"
             }
           />
         ))}

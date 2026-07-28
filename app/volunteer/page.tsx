@@ -4,9 +4,6 @@ import Card from "@/components/ui/Card";
 
 import {
   Users,
-  GraduationCap,
-  BookOpen,
-  Lightbulb,
 } from "lucide-react";
 
 const roles = [

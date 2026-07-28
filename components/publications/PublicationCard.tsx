@@ -1,12 +1,24 @@
 import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 
-type PublicationCardProps = {
+export type PublicationCardProps = {
   title: string;
-  category: string;
-  year: string;
+
   authors: string;
-  description: string;
+
+ type?: string | undefined;
+
+  journal: string;
+
+  year: string;
+
+  researchArea: string;
+
+  category?: string | undefined;
+
+  description?: string | undefined;
+
+  href?: string | undefined;
 };
 
 export default function PublicationCard({

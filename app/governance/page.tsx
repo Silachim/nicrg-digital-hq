@@ -81,7 +81,6 @@ export default function GovernancePage() {
   badge={governance.framework.badge}
   title={governance.framework.title}
   description={governance.framework.description}
-  principles={governance.framework.principles}
 />
 
       <GovernancePolicies

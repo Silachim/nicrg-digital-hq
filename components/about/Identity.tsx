@@ -25,7 +25,7 @@ export default function Identity() {
           </Badge>
 
           <blockquote className="mt-8 text-center text-2xl font-medium leading-10 text-slate-700 md:text-3xl">
-            "{organization.identity}"
+            &ldquo;{organization.identity}&rdquo;
           </blockquote>
         </div>
       </Card>

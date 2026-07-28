@@ -1,19 +1,21 @@
 import Card from "@/components/ui/Card";
 import StatusBadge from "./StatusBadge";
 
+import type {
+  DashboardStatus,
+} from "./types";
+
 type ExecutiveMetricCardProps = {
   value: string | number;
+
   title: string;
+
   category: string;
-  status:
-    | "Active"
-    | "Growing"
-    | "Building"
-    | "Launching"
-    | "Emerging"
-    | "Developing"
-    | "Expanding";
+
+  status: DashboardStatus;
+
   description?: string;
+
   className?: string;
 };
 
@@ -43,13 +45,9 @@ export default function ExecutiveMetricCard({
         ${className}
       `}
     >
-      {/* Category */}
-
       <p className="text-xs font-semibold uppercase tracking-[0.25em] text-slate-500">
         {category}
       </p>
-
-      {/* Metric */}
 
       <div className="mt-8">
         <h2 className="text-6xl font-extrabold tracking-tight text-slate-900 transition-transform duration-300 group-hover:scale-105">
@@ -57,21 +55,15 @@ export default function ExecutiveMetricCard({
         </h2>
       </div>
 
-      {/* Title */}
-
       <h3 className="mt-6 text-2xl font-bold text-slate-900">
         {title}
       </h3>
-
-      {/* Optional Description */}
 
       {description && (
         <p className="mt-4 leading-7 text-slate-600">
           {description}
         </p>
       )}
-
-      {/* Footer */}
 
       <div className="mt-8 flex items-center justify-between border-t border-slate-100 pt-6">
         <StatusBadge status={status} />

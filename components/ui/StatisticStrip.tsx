@@ -3,7 +3,7 @@
  * NICRG Design System (NDS)
  * UI Component
  * Component: StatisticStrip
- * Version: 2.1.0
+ * Version: 2.1.1
  * --------------------------------------------------------
  */
 
@@ -13,7 +13,7 @@ type Statistic = {
 };
 
 type StatisticStripProps = {
-  stats?: Statistic[];
+  stats?: readonly Statistic[];
   className?: string;
 };
 

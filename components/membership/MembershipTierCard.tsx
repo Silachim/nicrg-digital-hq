@@ -3,21 +3,19 @@
  * NICRG Design System (NDS)
  * Membership Component
  * Component: MembershipTierCard
- * Version: 2.0.0
+ * Version: 3.0.0
  *
  * Purpose:
- * Displays a NICRG membership option,
- * including eligibility, benefits,
- * membership contribution (where applicable),
+ * Displays an individual NICRG membership
+ * option including benefits, annual
+ * contribution (where applicable),
  * and application CTA.
  *
- * NOTE:
- * This component will be renamed to
- * MembershipOptionCard during UI consolidation.
+ * This component is presentation-only.
  * --------------------------------------------------------
  */
 
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
@@ -26,23 +24,13 @@ import Button from "@/components/ui/Button";
 import {
   CheckCircle2,
   ArrowRight,
+  UserRound,
 } from "lucide-react";
 
-type MembershipTierCardProps = {
-  title: string;
+import type { MembershipOption } from "./types";
 
-  description: string;
-
-  benefits: string[];
-
-  annualFee?: string;
-
-  badge?: string;
-
+type MembershipTierCardProps = MembershipOption & {
   icon?: ReactNode;
-
-  href?: string;
-
   className?: string;
 };
 
@@ -58,11 +46,13 @@ export default function MembershipTierCard({
 }: MembershipTierCardProps) {
   return (
     <Card
-      className={`flex h-full flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${className}`}
+      className={`flex h-full flex-col ${className}`}
     >
       <div className="flex items-start justify-between">
         <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
-          {icon}
+          {icon ?? (
+            <UserRound className="h-8 w-8" />
+          )}
         </div>
 
         {badge && (
@@ -102,7 +92,7 @@ export default function MembershipTierCard({
       </div>
 
       {href && (
-        <div className="mt-10 pt-2">
+        <div className="mt-auto pt-10">
           <Button
             href={href}
             variant="primary"

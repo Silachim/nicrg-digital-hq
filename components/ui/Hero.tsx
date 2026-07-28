@@ -1,11 +1,11 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import Container from "@/components/common/Container";
 
 import Badge from "./Badge";
 import Button from "./Button";
 
-type HeroButton = {
+export type HeroButton = {
   label: string;
   href?: string;
   onClick?: () => void;
@@ -13,13 +13,10 @@ type HeroButton = {
 
 type HeroProps = {
   badge?: ReactNode;
-
   title: ReactNode;
-
   description?: ReactNode;
 
   primaryButton?: HeroButton;
-
   secondaryButton?: HeroButton;
 
   align?: "left" | "center";
@@ -47,15 +44,9 @@ export default function Hero({
   className = "",
 }: HeroProps) {
   const backgrounds = {
-    white:
-      "bg-white text-slate-900",
-
-    slate:
-      "bg-slate-950 text-white",
-
-    emerald:
-      "bg-emerald-700 text-white",
-
+    white: "bg-white text-slate-900",
+    slate: "bg-slate-950 text-white",
+    emerald: "bg-emerald-700 text-white",
     gradient:
       "bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 text-white",
   };
@@ -84,11 +75,7 @@ export default function Hero({
 
       <Container className="relative z-10">
         <div className={alignment}>
-          {badge && (
-            <Badge variant="primary">
-              {badge}
-            </Badge>
-          )}
+          {badge && <Badge variant="primary">{badge}</Badge>}
 
           <h1 className="mt-8 text-5xl font-extrabold leading-tight md:text-7xl">
             {title}
@@ -97,30 +84,23 @@ export default function Hero({
           {description && (
             <p
               className={`mt-8 max-w-3xl text-xl leading-9 ${descriptionColor} ${
-                align === "center"
-                  ? "mx-auto"
-                  : ""
+                align === "center" ? "mx-auto" : ""
               }`}
             >
               {description}
             </p>
           )}
 
-          {(primaryButton ||
-            secondaryButton) && (
+          {(primaryButton || secondaryButton) && (
             <div
               className={`mt-12 flex flex-wrap gap-5 ${
-                align === "center"
-                  ? "justify-center"
-                  : ""
+                align === "center" ? "justify-center" : ""
               }`}
             >
               {primaryButton && (
                 <Button
                   href={primaryButton.href}
-                  onClick={
-                    primaryButton.onClick
-                  }
+                  onClick={primaryButton.onClick}
                 >
                   {primaryButton.label}
                 </Button>
@@ -128,12 +108,8 @@ export default function Hero({
 
               {secondaryButton && (
                 <Button
-                  href={
-                    secondaryButton.href
-                  }
-                  onClick={
-                    secondaryButton.onClick
-                  }
+                  href={secondaryButton.href}
+                  onClick={secondaryButton.onClick}
                   variant="secondary"
                 >
                   {secondaryButton.label}

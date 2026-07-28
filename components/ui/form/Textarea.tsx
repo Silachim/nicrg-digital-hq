@@ -24,9 +24,9 @@ type TextareaProps =
 
 export default function Textarea({
   label,
-  required,
-  helperText,
-  error,
+  required = false,
+  helperText = "",
+  error = "",
   className = "",
   rows = 6,
   ...props
@@ -39,8 +39,8 @@ export default function Textarea({
       error={error}
     >
       <textarea
-        rows={rows}
         {...props}
+        rows={rows}
         className={`w-full rounded-xl border border-slate-300 px-4 py-3 transition duration-200 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-200 ${className}`}
       />
     </FormField>

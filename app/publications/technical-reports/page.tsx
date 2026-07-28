@@ -5,7 +5,6 @@ import Button from "@/components/ui/Button";
 
 import {
   FileBarChart,
-  ClipboardCheck,
   Database,
   ArrowRight,
 } from "lucide-react";
@@ -41,7 +40,11 @@ export default function TechnicalReportsPage() {
           {reports.map((item) => (
             <Card key={item}>
               <FileBarChart className="h-10 w-10 text-emerald-700" />
-              <h3 className="mt-6 text-2xl font-bold">{item}</h3>
+
+              <h3 className="mt-6 text-2xl font-bold">
+                {item}
+              </h3>
+
               <p className="mt-5 leading-8 text-slate-600">
                 High-quality technical documentation supporting evidence-based
                 decision making.
@@ -54,6 +57,7 @@ export default function TechnicalReportsPage() {
       <Section background="slate">
         <div className="text-center">
           <Database className="mx-auto h-16 w-16 text-emerald-700" />
+
           <h2 className="mt-8 text-4xl font-bold">
             Evidence You Can Trust
           </h2>

@@ -2,30 +2,7 @@
  * --------------------------------------------------------
  * NICRG Design System (NDS)
  * Component: DashboardPanel
- * Version: 1.0.0
- *
- * Purpose:
- * Standard executive dashboard section container.
- *
- * Used In:
- * • Research Dashboard
- * • Governance Dashboard
- * • Membership Dashboard
- * • Finance Dashboard
- * • Executive Intelligence
- * • Publications Dashboard
- * • Admin Portal
- *
- * Features
- * • Standardized spacing
- * • Optional badge
- * • Optional title
- * • Optional description
- * • Optional action area
- * • Standard content region
- *
- * Author:
- * NICRG Digital HQ
+ * Version: 2.0.0
  * --------------------------------------------------------
  */
 
@@ -63,19 +40,12 @@ type DashboardPanelProps = {
 
 export default function DashboardPanel({
   title,
-
   description,
-
   badge,
-
   badgeVariant = "executive",
-
   action,
-
   footer,
-
   children,
-
   className = "",
 }: DashboardPanelProps) {
   return (
@@ -83,11 +53,8 @@ export default function DashboardPanel({
       variant="dashboard"
       className={className}
     >
-      {(badge ||
-        title ||
-        description ||
-        action) && (
-        <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+      {(badge || title || description || action) && (
+        <header className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex-1">
             {badge && (
               <Badge variant={badgeVariant}>
@@ -109,21 +76,19 @@ export default function DashboardPanel({
           </div>
 
           {action && (
-            <div className="flex shrink-0 items-start">
+            <div className="shrink-0">
               {action}
             </div>
           )}
-        </div>
+        </header>
       )}
 
-      <div>
-        {children}
-      </div>
+      <div>{children}</div>
 
       {footer && (
-        <div className="mt-8 border-t border-slate-200 pt-6">
+        <footer className="mt-8 border-t border-slate-200 pt-6">
           {footer}
-        </div>
+        </footer>
       )}
     </Card>
   );

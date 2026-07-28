@@ -3,7 +3,7 @@
  * NICRG Design System (NDS)
  * Programmes Component
  * Component: ProgrammesTimelineItem
- * Version: 1.0.0
+ * Version: 1.1.0
  *
  * Purpose:
  * Displays a single programme milestone.
@@ -16,14 +16,14 @@ import Badge from "@/components/ui/Badge";
 
 import { CalendarDays } from "lucide-react";
 
-type ProgrammesTimelineItemProps = {
+export type ProgrammesTimelineItemProps = {
   year: string;
 
   title: string;
 
   description: string;
 
-  status?: string;
+  status?: string | undefined;
 };
 
 export default function ProgrammesTimelineItem({

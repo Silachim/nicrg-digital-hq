@@ -8,12 +8,17 @@
 
 import Hero from "@/components/ui/Hero";
 
+type HeroButton = {
+  label: string;
+  href: string;
+};
+
 type ActivitiesHeroProps = {
   badge: string;
   title: string;
   description: string;
-  primaryButton: string;
-  secondaryButton: string;
+  primaryButton: HeroButton;
+  secondaryButton: HeroButton;
 };
 
 export default function ActivitiesHero({

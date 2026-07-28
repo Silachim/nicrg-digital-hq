@@ -3,7 +3,7 @@
  * NICRG Design System (NDS)
  * Programmes Component
  * Component: ProgrammesFeatureCard
- * Version: 1.0.0
+ * Version: 1.1.0
  *
  * Purpose:
  * Highlights a flagship programme,
@@ -11,7 +11,7 @@
  * --------------------------------------------------------
  */
 
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
@@ -22,18 +22,18 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-type ProgrammesFeatureCardProps = {
+export type ProgrammesFeatureCardProps = {
   title: string;
 
   description: string;
 
-  category?: string;
+  category?: string | undefined;
 
-  icon?: ReactNode;
+  icon?: ReactNode | undefined;
 
-  href?: string;
+  href?: string | undefined;
 
-  className?: string;
+  className?: string | undefined;
 };
 
 export default function ProgrammesFeatureCard({
@@ -47,7 +47,9 @@ export default function ProgrammesFeatureCard({
   return (
     <Card className={`flex h-full flex-col ${className}`}>
       <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
-        {icon ?? <Sparkles className="h-8 w-8" />}
+        {icon ?? (
+          <Sparkles className="h-8 w-8" />
+        )}
       </div>
 
       {category && (

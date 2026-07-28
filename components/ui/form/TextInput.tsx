@@ -3,10 +3,12 @@
  * NICRG Design System (NDS)
  * UI Form Component
  * Component: TextInput
+ * Version: 1.0.0
  * --------------------------------------------------------
  */
 
-import InputHTMLAttributes from "react";
+import { InputHTMLAttributes } from "react";
+
 import FormField from "./FormField";
 
 type TextInputProps =
@@ -22,9 +24,9 @@ type TextInputProps =
 
 export default function TextInput({
   label,
-  required,
-  helperText,
-  error,
+  required = false,
+  helperText = "",
+  error = "",
   className = "",
   ...props
 }: TextInputProps) {

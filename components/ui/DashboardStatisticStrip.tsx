@@ -1,8 +1,8 @@
 /**
  * --------------------------------------------------------
  * NICRG Design System (NDS)
- * Component: StatisticStrip
- * Version: 1.0.0
+ * Component: DashboardStatisticStrip
+ * Version: 2.0.0
  *
  * Purpose:
  * Displays a responsive strip of institutional statistics.
@@ -15,20 +15,12 @@
  * • Publications Dashboard
  * • Annual Reports
  *
- * Features
- * • Responsive layout
- * • Automatic separators
- * • Optional subtitle
- * • Consistent typography
- *
- * Author:
- * NICRG Digital HQ
  * --------------------------------------------------------
  */
 
 import { ReactNode } from "react";
 
-type Statistic = {
+export type DashboardStatistic = {
   value: string | number;
 
   label: string;
@@ -38,16 +30,16 @@ type Statistic = {
   icon?: ReactNode;
 };
 
-type StatisticStripProps = {
-  items: Statistic[];
+type DashboardStatisticStripProps = {
+  stats?: readonly DashboardStatistic[];
 
   className?: string;
 };
 
 export default function DashboardStatisticStrip({
-  items,
+  stats = [],
   className = "",
-}: StatisticStripProps) {
+}: DashboardStatisticStripProps) {
   return (
     <div
       className={[
@@ -57,33 +49,33 @@ export default function DashboardStatisticStrip({
         className,
       ].join(" ")}
     >
-      {items.map((item, index) => (
+      {stats.map((stat, index) => (
         <div
-          key={item.label}
+          key={`${stat.label}-${index}`}
           className={[
             "text-center",
-            index < items.length - 1
+            index < stats.length - 1
               ? "xl:border-r xl:border-slate-200"
               : "",
           ].join(" ")}
         >
-          {item.icon && (
+          {stat.icon && (
             <div className="mb-4 flex justify-center">
-              {item.icon}
+              {stat.icon}
             </div>
           )}
 
           <div className="text-4xl font-extrabold text-emerald-700">
-            {item.value}
+            {stat.value}
           </div>
 
           <div className="mt-2 text-lg font-semibold text-slate-900">
-            {item.label}
+            {stat.label}
           </div>
 
-          {item.subtitle && (
+          {stat.subtitle && (
             <p className="mt-2 text-sm leading-6 text-slate-500">
-              {item.subtitle}
+              {stat.subtitle}
             </p>
           )}
         </div>

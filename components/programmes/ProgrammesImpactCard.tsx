@@ -3,7 +3,7 @@
  * NICRG Design System (NDS)
  * Programmes Component
  * Component: ProgrammesImpactCard
- * Version: 1.0.0
+ * Version: 1.1.0
  *
  * Purpose:
  * Displays the impact or outcome of a
@@ -15,14 +15,14 @@
 import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 
-type ProgrammesImpactCardProps = {
+export type ProgrammesImpactCardProps = {
   title: string;
 
   description: string;
 
-  outcome?: string;
+  outcome?: string | undefined;
 
-  className?: string;
+  className?: string | undefined;
 };
 
 export default function ProgrammesImpactCard({

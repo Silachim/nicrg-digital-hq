@@ -3,29 +3,25 @@
  * NICRG Design System (NDS)
  * Programmes Component
  * Component: ProgrammesCTA
- * Version: 1.0.0
+ * Version: 2.1.0
  *
  * Purpose:
- * Final call-to-action for the
- * Programmes page.
- *
+ * Provides programme-level call-to-action section.
  * --------------------------------------------------------
  */
 
 import CTA from "@/components/ui/CTA";
 
-type ProgrammesCTAProps = {
-  title: string;
+import type { CTAProps } from "@/components/ui/CTA";
 
-  description: string;
-
-  primaryButton: string;
-
-  secondaryButton: string;
-};
+export type ProgrammesCTAProps = CTAProps;
 
 export default function ProgrammesCTA(
   props: ProgrammesCTAProps
 ) {
-  return <CTA {...props} />;
+  return (
+    <CTA
+      {...props}
+    />
+  );
 }

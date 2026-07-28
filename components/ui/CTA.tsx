@@ -2,17 +2,18 @@ import Container from "@/components/common/Container";
 
 import Button from "./Button";
 
-type CTAButton = {
+export type CTAButton = {
   label: string;
   href?: string;
   onClick?: () => void;
 };
 
-type CTAProps = {
+export type CTAProps = {
   title: string;
   description: string;
 
   primaryButton?: CTAButton;
+
   secondaryButton?: CTAButton;
 
   className?: string;

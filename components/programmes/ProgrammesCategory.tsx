@@ -75,7 +75,7 @@ export default function ProgrammesCategory({
       <div className="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
         {categories.map((category, index) => {
           const Icon = category.icon
-            ? iconMap[category.icon] ?? undefined
+            ? iconMap[category.icon]
             : undefined;
 
           return (
@@ -83,12 +83,14 @@ export default function ProgrammesCategory({
               key={`${category.title}-${index}`}
               title={category.title}
               description={category.description}
-              href={category.href}
-              icon={
-                Icon ? (
-                  <Icon className="h-8 w-8" />
-                ) : undefined
-              }
+              {...(category.href
+                ? { href: category.href }
+                : {})}
+              {...(Icon
+                ? {
+                    icon: <Icon className="h-8 w-8" />,
+                  }
+                : {})}
             />
           );
         })}

@@ -8,7 +8,6 @@
  */
 
 import Card from "@/components/ui/Card";
-
 import { Quote } from "lucide-react";
 
 type ActivitiesQuoteProps = {
@@ -31,7 +30,7 @@ export default function ActivitiesQuote({
       <Quote className="absolute right-8 top-8 h-16 w-16 text-emerald-100" />
 
       <blockquote className="relative text-2xl font-medium leading-10 text-slate-800">
-        "{quote}"
+        &ldquo;{quote}&rdquo;
       </blockquote>
 
       <div className="mt-10 border-t border-slate-200 pt-6">

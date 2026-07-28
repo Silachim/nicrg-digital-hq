@@ -33,13 +33,9 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-type LeadershipStatus =
-  | "President"
-  | "Vice President"
-  | "Executive Secretary"
-  | "Treasurer"
-  | "Director"
-  | "Officer";
+import type {
+  LeadershipStatus,
+} from "./types";
 
 type GovernanceLeadershipCardProps = {
   name: string;

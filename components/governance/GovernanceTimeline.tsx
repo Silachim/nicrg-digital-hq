@@ -26,25 +26,9 @@ import SectionHeader from "@/components/ui/SectionHeader";
 
 import GovernanceTimelineItem from "./GovernanceTimelineItem";
 
-type TimelineItem = {
-  year: string;
-
-  title: string;
-
-  description: string;
-
-  status?: string;
-};
-
-type GovernanceTimelineProps = {
-  badge: string;
-
-  title: string;
-
-  description: string;
-
-  items: TimelineItem[];
-};
+import type {
+  GovernanceTimelineProps,
+} from "./types";
 
 export default function GovernanceTimeline({
   badge,

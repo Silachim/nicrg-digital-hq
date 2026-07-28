@@ -1,13 +1,17 @@
 import Card from "@/components/ui/Card";
 
-type PublicationTimelineItem = {
-  year: string;
-  title: string;
-  journal: string;
-};
+import type {
+  PublicationTimelineItem,
+} from "./types";
 
 type PublicationTimelineProps = {
-  items: PublicationTimelineItem[];
+  badge: string;
+
+  title: string;
+
+  description: string;
+
+  items: readonly PublicationTimelineItem[];
 };
 
 export default function PublicationTimeline({
@@ -26,8 +30,14 @@ export default function PublicationTimeline({
           </h3>
 
           <p className="mt-4 text-slate-600">
-            {item.journal}
+            {item.description}
           </p>
+
+          {item.status && (
+            <span className="mt-4 inline-block rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700">
+              {item.status}
+            </span>
+          )}
         </Card>
       ))}
     </div>

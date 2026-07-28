@@ -16,26 +16,14 @@
  * --------------------------------------------------------
  */
 
+
 import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
 
 import PublicationCard from "./PublicationCard";
 
-type Publication = {
-  title: string;
+import type { Publication } from "./types";
 
-  authors: string;
-
-  type: string;
-
-  journal: string;
-
-  year: string;
-
-  researchArea: string;
-
-  href?: string;
-};
 
 type PublicationLibraryProps = {
   badge: string;
@@ -44,8 +32,9 @@ type PublicationLibraryProps = {
 
   description: string;
 
-  publications: Publication[];
+  publications: readonly Publication[];
 };
+
 
 export default function PublicationLibrary({
   badge,
@@ -53,22 +42,30 @@ export default function PublicationLibrary({
   description,
   publications,
 }: PublicationLibraryProps) {
+
   return (
     <Section background="slate">
+
       <SectionHeader
         badge={badge}
         title={title}
         description={description}
       />
 
+
       <div className="mt-16 grid gap-8 lg:grid-cols-3">
+
         {publications.map((publication, index) => (
+
           <PublicationCard
             key={`${publication.title}-${index}`}
             {...publication}
           />
+
         ))}
+
       </div>
+
     </Section>
   );
 }

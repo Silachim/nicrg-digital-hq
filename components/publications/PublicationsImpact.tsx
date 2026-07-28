@@ -3,16 +3,15 @@ import SectionHeader from "@/components/ui/SectionHeader";
 
 import PublicationStatistics from "./PublicationStatistics";
 
-type Statistic = {
-  value: string;
-  label: string;
-};
+import type {
+  PublicationMetric,
+} from "./types";
 
 type PublicationsImpactProps = {
   badge: string;
   title: string;
   description: string;
-  statistics: Statistic[];
+  statistics: readonly PublicationMetric[];
 };
 
 export default function PublicationsImpact({
@@ -22,7 +21,7 @@ export default function PublicationsImpact({
   statistics,
 }: PublicationsImpactProps) {
   return (
-    <Section background="blue">
+    <Section background="gradient">
       <SectionHeader
         badge={badge}
         title={title}

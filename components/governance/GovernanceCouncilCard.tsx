@@ -3,22 +3,13 @@
  * NICRG Design System (NDS)
  * Governance Component
  * Component: GovernanceCouncilCard
- * Version: 2.0.0
+ * Version: 3.0.0
  *
  * Purpose:
  * Displays a Governing Council member,
- * Board of Trustee, Executive Council
- * member, or Advisory Council member.
+ * Board of Trustee, Executive Council,
+ * or Advisory Council member.
  *
- * Used In:
- * • Governance Council
- * • Board of Trustees
- * • Executive Council
- * • Advisory Council
- * • Annual Reports
- *
- * Author:
- * NICRG Digital HQ
  * --------------------------------------------------------
  */
 
@@ -33,31 +24,31 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-type CouncilStatus =
+export type CouncilStatus =
   | "Chair"
   | "Vice Chair"
   | "Executive"
   | "Member"
   | "Advisor";
 
-type GovernanceCouncilCardProps = {
+export type GovernanceCouncilCardProps = {
   name: string;
 
   position: string;
 
-  department?: string;
+  department?: string | undefined;
 
   biography: string;
 
-  status?: CouncilStatus;
+  status?: CouncilStatus | undefined;
 
-  image?: ReactNode;
+  image?: ReactNode | undefined;
 
-  href?: string;
+  href?: string | undefined;
 
-  buttonLabel?: string;
+  buttonLabel?: string | undefined;
 
-  className?: string;
+  className?: string | undefined;
 };
 
 export default function GovernanceCouncilCard({
@@ -91,9 +82,7 @@ export default function GovernanceCouncilCard({
         </div>
 
         {status && (
-          <Badge
-            variant={badgeVariant[status]}
-          >
+          <Badge variant={badgeVariant[status]}>
             {status}
           </Badge>
         )}

@@ -3,10 +3,12 @@
  * NICRG Design System (NDS)
  * Programmes Component
  * Component: ProgrammesHero
- * Version: 1.0.0
+ * Version: 2.0.0
  *
  * Purpose:
  * Hero section for the Programmes page.
+ *
+ * Uses centralized Hero button types.
  *
  * Used In:
  * • Programmes Page
@@ -18,6 +20,10 @@
 
 import Hero from "@/components/ui/Hero";
 
+import type {
+  HeroButton,
+} from "@/components/ui/Hero";
+
 type ProgrammesHeroProps = {
   badge: string;
 
@@ -25,9 +31,9 @@ type ProgrammesHeroProps = {
 
   description: string;
 
-  primaryButton: string;
+  primaryButton: HeroButton;
 
-  secondaryButton: string;
+  secondaryButton: HeroButton;
 };
 
 export default function ProgrammesHero({

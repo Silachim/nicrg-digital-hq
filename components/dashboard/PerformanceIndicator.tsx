@@ -1,27 +1,16 @@
 import ProgressBar from "./ProgressBar";
 import StatusBadge from "./StatusBadge";
 
-type Status =
-  | "Active"
-  | "Growing"
-  | "Building"
-  | "Launching"
-  | "Emerging"
-  | "Developing"
-  | "Expanding";
-
-type Color =
-  | "emerald"
-  | "blue"
-  | "purple"
-  | "amber"
-  | "rose";
+import type {
+  DashboardColor,
+  DashboardStatus,
+} from "./types";
 
 type PerformanceIndicatorProps = {
   title: string;
   value: number;
-  status: Status;
-  color?: Color;
+  status: DashboardStatus;
+  color?: DashboardColor;
   description?: string;
   className?: string;
 };

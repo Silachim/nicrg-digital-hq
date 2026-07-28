@@ -100,29 +100,28 @@ export default function ContactSocial() {
     },
   ];
 
-  return (
-    <Section
-      id="contact-social"
-      background="white"
-    >
-      <SectionHeader
-        badge="Digital Community"
-        title="Connect With NICRG Across Our Digital Platforms"
-        description="Stay informed through our official digital platforms where we share research findings, institutional news, conferences, publications, educational resources, and opportunities for collaboration."
-      />
+    return (
+    <section id="contact-social">
+      <Section background="white">
+        <SectionHeader
+          badge="Digital Community"
+          title="Connect With NICRG Across Our Digital Platforms"
+          description="Stay informed through our official digital platforms where we share research findings, institutional news, conferences, publications, educational resources, and opportunities for collaboration."
+        />
 
-      <div className="mt-16 grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
-        {platforms.map((platform) => (
-          <ContactSocialCard
-            key={platform.title}
-            title={platform.title}
-            description={platform.description}
-            value={platform.value}
-            href={platform.href}
-            icon={platform.icon}
-          />
-        ))}
-      </div>
-    </Section>
+        <div className="mt-16 grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
+          {platforms.map((platform) => (
+            <ContactSocialCard
+              key={platform.title}
+              title={platform.title}
+              description={platform.description}
+              value={platform.value}
+              href={platform.href}
+              icon={platform.icon}
+            />
+          ))}
+        </div>
+      </Section>
+    </section>
   );
 }

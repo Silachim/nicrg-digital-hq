@@ -35,9 +35,9 @@ export default function Select({
   label,
   options,
   placeholder = "Select an option",
-  required,
-  helperText,
-  error,
+  required = false,
+  helperText = "",
+  error = "",
   className = "",
   ...props
 }: SelectProps) {

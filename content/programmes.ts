@@ -16,144 +16,114 @@
  * --------------------------------------------------------
  */
 
-import {
-  GraduationCap,
-  Globe,
-  BookOpen,
-  Users,
-  Landmark,
-  Handshake,
-  Microscope,
-} from "lucide-react";
+import type { Category } from "@/components/programmes/types";
 
 export const programmes = {
   hero: {
-    badge: "NICRG Programmes",
+  badge: "NICRG Programmes",
 
-    title:
-      "Transforming Research into Knowledge, Capacity, and Societal Impact",
+  title:
+    "Advancing Knowledge Through Collaborative Programmes",
 
-    description:
-      "NICRG delivers innovative programmes that strengthen research excellence, build institutional capacity, promote evidence-informed policymaking, foster professional collaboration, and create sustainable solutions for education and national development across Africa and beyond.",
+  description:
+    "NICRG develops research, education, and innovation programmes that strengthen institutions and communities.",
 
-    primaryButton: "Explore Programmes",
-
-    secondaryButton: "Partner With NICRG",
+  primaryButton: {
+    label: "Join NICRG",
+    href: "/membership",
   },
 
-  overview: {
-    badge: "Programme Philosophy",
-
-    title:
-      "Research-Driven Programmes with Lasting Impact",
-
-    description:
-      "NICRG's programmes are intentionally designed to bridge research, policy, professional practice, and community development. Every initiative reflects our commitment to innovation, collaboration, inclusion, and sustainable impact while strengthening research ecosystems across local, national, and international communities.",
-
-    categories: [
-      {
-        title: "Research Excellence",
-
-        description:
-          "Promoting high-quality interdisciplinary research, innovation, evidence generation, and scholarly collaboration that address emerging educational and societal challenges.",
-
-        icon: "Microscope"
-      },
-
-      {
-        title: "Capacity Development",
-
-        description:
-          "Developing researchers, educators, professionals, institutions, and future leaders through training, mentorship, certification programmes, and lifelong learning opportunities.",
-
-        icon: "GraduationCap",
-      },
-
-      {
-        title: "Knowledge Exchange",
-
-        description:
-          "Facilitating conferences, seminars, webinars, publications, and scholarly dialogue that encourage knowledge sharing across disciplines and sectors.",
-
-        icon: "BookOpen"
-      },
-
-      {
-        title: "Strategic Partnerships",
-
-        description:
-          "Building productive collaborations with universities, governments, industries, development agencies, NGOs, and international organizations to maximize collective impact.",
-
-        icon: "Handshake"
-      },
-    ],
+  secondaryButton: {
+    label: "Explore Programmes",
+    href: "/programmes",
   },
+},
 
-  categories: {
-    badge: "Programme Categories",
+ overview: {
+  badge: "Programme Philosophy",
 
-    title:
-      "Comprehensive Programmes Supporting Research and Development",
+  title:
+    "Research-Driven Programmes with Lasting Impact",
 
-    description:
-      "NICRG's institutional programmes provide multiple pathways for researchers, educators, policymakers, students, and organizations to engage in meaningful research, innovation, capacity building, and collaborative development.",
+  description:
+    "NICRG's programmes are intentionally designed to bridge research, policy, professional practice, and community development.",
 
-    categories: [
-      {
-        title: "Research Programmes",
+  categories: [
+    {
+      title: "Research Excellence",
+      description:
+        "Promoting high-quality interdisciplinary research, innovation, evidence generation, and scholarly collaboration.",
+      icon: "microscope",
+    },
+    {
+      title: "Capacity Development",
+      description:
+        "Developing researchers, educators, professionals, institutions, and future leaders.",
+      icon: "graduation",
+    },
+    {
+      title: "Knowledge Exchange",
+      description:
+        "Facilitating conferences, seminars, webinars, publications, and scholarly dialogue.",
+      icon: "book",
+    },
+    {
+      title: "Strategic Partnerships",
+      description:
+        "Building productive collaborations with universities, governments, industries, and organizations.",
+      icon: "handshake",
+    },
+  ] satisfies Category[],
+},
 
-        description:
-          "Large-scale interdisciplinary research initiatives addressing educational innovation, policy, technology, curriculum, sustainability, and social development.",
+categories: {
+  badge: "Programme Categories",
 
-        icon: "Microscope"
-      },
+  title:
+    "Comprehensive Programmes Supporting Research and Development",
 
-      {
-        title: "Conferences & Events",
+  description:
+    "NICRG's institutional programmes provide multiple pathways for researchers, educators, policymakers, students, and organizations to engage in meaningful research, innovation, capacity building, and collaborative development.",
 
-        description:
-          "International conferences, academic seminars, policy dialogues, workshops, webinars, and professional networking events throughout the year.",
-
-        icon: "Globe",
-      },
-
-      {
-        title: "Capacity Building",
-
-        description:
-          "Professional development programmes designed to strengthen research skills, leadership capacity, grant writing, academic publishing, and institutional excellence.",
-
-        icon: "GraduationCap",
-      },
-
-      {
-        title: "Grants & Fellowships",
-
-        description:
-          "Competitive funding opportunities, fellowships, scholarships, mobility programmes, and institutional research support initiatives.",
-
-        icon: "Landmark",
-      },
-
-      {
-        title: "Community Engagement",
-
-        description:
-          "Community-based research, outreach initiatives, public engagement programmes, and collaborative projects that create measurable social impact.",
-
-        icon: "Users",
-      },
-
-      {
-        title: "Policy & Advisory Services",
-
-        description:
-          "Evidence-informed policy engagement, institutional consulting, advisory services, and research translation supporting decision-makers across sectors.",
-
-        icon: "BookOpen",
-      },
-    ],
-  },
+  categories: [
+    {
+      title: "Research Programmes",
+      description:
+        "Large-scale interdisciplinary research initiatives addressing educational innovation, policy, technology, curriculum, sustainability, and social development.",
+      icon: "microscope",
+    },
+    {
+      title: "Conferences & Events",
+      description:
+        "International conferences, academic seminars, policy dialogues, workshops, webinars, and professional networking events throughout the year.",
+      icon: "globe",
+    },
+    {
+      title: "Capacity Building",
+      description:
+        "Professional development programmes designed to strengthen research skills, leadership capacity, grant writing, academic publishing, and institutional excellence.",
+      icon: "graduation",
+    },
+    {
+      title: "Grants & Fellowships",
+      description:
+        "Competitive funding opportunities, fellowships, scholarships, mobility programmes, and institutional research support initiatives.",
+      icon: "landmark",
+    },
+    {
+      title: "Community Engagement",
+      description:
+        "Community-based research, outreach initiatives, public engagement programmes, and collaborative projects that create measurable social impact.",
+      icon: "users",
+    },
+    {
+      title: "Policy & Advisory Services",
+      description:
+        "Evidence-informed policy engagement, institutional consulting, advisory services, and research translation supporting decision-makers across sectors.",
+      icon: "book",
+    },
+  ] satisfies Category[],
+},
    features: {
     badge: "Flagship Programmes",
 
@@ -415,33 +385,41 @@ export const programmes = {
       "NICRG",
   },
 
-  callout: {
-    badge: "Join Our Programmes",
+ callout: {
+  badge: "Join Our Programmes",
 
-    title:
-      "Collaborate. Innovate. Transform Lives.",
+  title:
+    "Collaborate. Innovate. Transform Lives.",
 
-    description:
-      "Whether you are a researcher, educator, policymaker, development partner, student, institution, or community organization, NICRG provides opportunities to collaborate, learn, innovate, and contribute to sustainable research and societal development.",
+  description:
+    "Whether you are a researcher, educator, policymaker, development partner, student, institution, or community organization, NICRG provides opportunities to collaborate, learn, innovate, and contribute to sustainable research and societal development.",
 
-    primaryButton:
-      "Become a Partner",
-
-    secondaryButton:
-      "Explore Opportunities",
+  primaryButton: {
+    label: "Become a Partner",
+    href: "/partnerships",
   },
 
-  cta: {
-    title:
-      "Shape the Future Through NICRG Programmes",
-
-    description:
-      "Join a growing network of researchers, institutions, educators, professionals, policymakers, and development partners committed to advancing knowledge, strengthening capacity, and transforming society through collaborative research and innovation.",
-
-    primaryButton:
-      "Join NICRG",
-
-    secondaryButton:
-      "Contact Our Team",
+  secondaryButton: {
+    label: "Explore Opportunities",
+    href: "/programmes",
   },
+},
+
+cta: {
+  title:
+    "Shape the Future Through NICRG Programmes",
+
+  description:
+    "Join a growing network of researchers, institutions, educators, professionals, policymakers, and development partners committed to advancing knowledge, strengthening capacity, and transforming society through collaborative research and innovation.",
+
+  primaryButton: {
+    label: "Join NICRG",
+    href: "/membership",
+  },
+
+  secondaryButton: {
+    label: "Contact Our Team",
+    href: "/contact",
+  },
+},
 };

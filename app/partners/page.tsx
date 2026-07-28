@@ -75,7 +75,7 @@ export default function PartnersPage() {
         </div>
       </Section>
 
-      <Section background="gray">
+      <Section background="slate">
         <SectionHeader
           badge="Become a Partner"
           title="Let's Build Evidence Together"

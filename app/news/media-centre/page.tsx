@@ -6,15 +6,21 @@ import {
   Newspaper,
   Camera,
   Mic,
+  LucideIcon,
 } from "lucide-react";
 
-const media = [
-  "Press Releases",
-  "Media Statements",
-  "Photo Gallery",
-  "Video Gallery",
-  "Interviews",
-  "Press Kits",
+type MediaItem = {
+  title: string;
+  icon: LucideIcon;
+};
+
+const media: MediaItem[] = [
+  { title: "Press Releases", icon: Newspaper },
+  { title: "Media Statements", icon: Newspaper },
+  { title: "Photo Gallery", icon: Camera },
+  { title: "Video Gallery", icon: Camera },
+  { title: "Interviews", icon: Mic },
+  { title: "Press Kits", icon: Newspaper },
 ];
 
 export default function MediaCentrePage() {
@@ -36,13 +42,11 @@ export default function MediaCentrePage() {
         />
 
         <div className="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-          {media.map((item) => (
-            <Card key={item}>
-              <Newspaper className="h-10 w-10 text-emerald-700" />
+          {media.map(({ title, icon: Icon }) => (
+            <Card key={title}>
+              <Icon className="h-10 w-10 text-emerald-700" />
 
-              <h3 className="mt-6 text-xl font-bold">
-                {item}
-              </h3>
+              <h3 className="mt-6 text-xl font-bold">{title}</h3>
 
               <p className="mt-4 leading-8 text-slate-600">
                 Official institutional media resources will be published here.

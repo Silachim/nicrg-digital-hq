@@ -1,29 +1,26 @@
+/**
+ * --------------------------------------------------------
+ * NICRG Design System (NDS)
+ * Membership Component
+ * Component: MembershipCategories
+ * Version: 3.0.0
+ *
+ * Purpose:
+ * Displays NICRG membership categories
+ * organised by membership pathway.
+ *
+ * This component is presentation-only.
+ * All data comes from the centralized
+ * membership content module.
+ * --------------------------------------------------------
+ */
+
 import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
 
 import MembershipTierCard from "./MembershipTierCard";
 
-type MembershipOption = {
-  title: string;
-  description: string;
-  benefits: string[];
-  badge?: string;
-  annualFee?: string;
-  href?: string;
-};
-
-type MembershipGroup = {
-  title: string;
-  description: string;
-  options: MembershipOption[];
-};
-
-type MembershipCategoriesProps = {
-  badge: string;
-  title: string;
-  description: string;
-  groups: MembershipGroup[];
-};
+import type { MembershipCategoriesProps } from "./types";
 
 export default function MembershipCategories({
   badge,
@@ -41,9 +38,16 @@ export default function MembershipCategories({
 
       <div className="mt-16 space-y-20">
         {groups.map((group) => (
-          <div key={group.title}>
-            <div className="mb-10 max-w-3xl">
-              <h3 className="text-3xl font-bold text-slate-900">
+          <section
+            key={group.title}
+            aria-labelledby={`membership-group-${group.title}`}
+            className="space-y-10"
+          >
+            <div className="max-w-3xl">
+              <h3
+                id={`membership-group-${group.title}`}
+                className="text-3xl font-bold text-slate-900"
+              >
                 {group.title}
               </h3>
 
@@ -55,17 +59,23 @@ export default function MembershipCategories({
             <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
               {group.options.map((option) => (
                 <MembershipTierCard
-                  key={option.title}
-                  title={option.title}
-                  annualFee={option.annualFee}
-                  description={option.description}
-                  benefits={option.benefits}
-                  badge={option.badge}
-                  href={option.href}
-                />
+  key={option.title}
+  title={option.title}
+  description={option.description}
+  benefits={option.benefits}
+  {...(option.badge
+    ? { badge: option.badge }
+    : {})}
+  {...(option.annualFee
+    ? { annualFee: option.annualFee }
+    : {})}
+  {...(option.href
+    ? { href: option.href }
+    : {})}
+/>
               ))}
             </div>
-          </div>
+          </section>
         ))}
       </div>
     </Section>

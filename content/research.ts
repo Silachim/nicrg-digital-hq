@@ -681,4 +681,4 @@ export const research = {
       "National Development",
     ],
   },
-};
+} as const;

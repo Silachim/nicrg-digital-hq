@@ -3,7 +3,7 @@
  * NICRG Design System (NDS)
  * Governance Component
  * Component: GovernanceStructureCard
- * Version: 2.0.0
+ * Version: 2.1.0
  *
  * Purpose:
  * Displays a governance organ,
@@ -21,7 +21,7 @@
  * --------------------------------------------------------
  */
 
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
@@ -34,19 +34,12 @@ import {
 
 type GovernanceStructureCardProps = {
   title: string;
-
   description: string;
-
   reportsTo?: string;
-
   members?: number;
-
   icon?: ReactNode;
-
   href?: string;
-
   buttonLabel?: string;
-
   className?: string;
 };
 
@@ -85,7 +78,7 @@ export default function GovernanceStructureCard({
       </p>
 
       {(reportsTo || members !== undefined) && (
-        <div className="mt-8 border-t border-slate-200 pt-6 space-y-2">
+        <div className="mt-8 space-y-2 border-t border-slate-200 pt-6">
           {reportsTo && (
             <p className="text-sm text-slate-700">
               <span className="font-semibold">
@@ -114,7 +107,6 @@ export default function GovernanceStructureCard({
             className="inline-flex items-center gap-2"
           >
             {buttonLabel}
-
             <ArrowRight className="h-4 w-4" />
           </Button>
         </div>

@@ -51,7 +51,6 @@ export default function VisionMissionPage() {
 
       <Section background="white">
         <div className="grid gap-10 lg:grid-cols-2">
-
           <Card>
             <Eye className="h-12 w-12 text-emerald-700" />
 
@@ -60,7 +59,7 @@ export default function VisionMissionPage() {
             </h2>
 
             <p className="mt-6 leading-8 text-slate-600">
-              To become Africa's leading interdisciplinary research institute
+              To become Africa&apos;s leading interdisciplinary research institute
               advancing evidence, innovation, and transformative public policy
               for sustainable national development.
             </p>
@@ -76,15 +75,14 @@ export default function VisionMissionPage() {
             <p className="mt-6 leading-8 text-slate-600">
               NICRG generates high-quality interdisciplinary research,
               strengthens institutional capacity, promotes evidence-informed
-              policymaking, and builds partnerships that address Nigeria's most
+              policymaking, and builds partnerships that address Nigeria&apos;s most
               pressing development challenges.
             </p>
           </Card>
-
         </div>
       </Section>
 
-      <Section background="gray">
+      <Section background="slate">
         <SectionHeader
           badge="Core Values"
           title="The Principles That Define Us"

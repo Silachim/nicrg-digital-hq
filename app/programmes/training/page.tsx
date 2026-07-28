@@ -4,9 +4,6 @@ import Card from "@/components/ui/Card";
 
 import {
   Brain,
-  Database,
-  Cpu,
-  PenTool,
 } from "lucide-react";
 
 const trainings = [
@@ -45,7 +42,7 @@ export default function TrainingPage() {
                 {item}
               </h3>
 
-              <p className="mt-4 text-slate-600 leading-8">
+              <p className="mt-4 leading-8 text-slate-600">
                 Practical, evidence-informed learning experiences supporting
                 professional growth.
               </p>

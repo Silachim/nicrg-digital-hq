@@ -1,34 +1,12 @@
-type Status =
-  | "Active"
-  | "Growing"
-  | "Building"
-  | "Launching"
-  | "Emerging"
-  | "Developing"
-  | "Expanding"
-  | "Excellent"
-  | "Good"
-  | "Strong"
-  | "Implemented"
-  | "Operational"
-  | "Strategic"
-  | "Executive"
-  | "Advisory"
-  | "Planning"
-  | "Completed"
-  | "Paused"
-  | "Archived"
-  | "Low"
-  | "Medium"
-  | "High";
+import type { DashboardStatus } from "./types";
 
 type StatusBadgeProps = {
-  status: Status | string;
+  status: DashboardStatus;
   className?: string;
 };
 
 const statusStyles: Record<
-  string,
+  DashboardStatus,
   {
     bg: string;
     text: string;
@@ -77,16 +55,16 @@ const statusStyles: Record<
     dot: "bg-rose-500",
   },
 
-  Excellent: {
+  Implemented: {
     bg: "bg-emerald-100",
     text: "text-emerald-700",
     dot: "bg-emerald-500",
   },
 
-  Good: {
-    bg: "bg-blue-100",
-    text: "text-blue-700",
-    dot: "bg-blue-500",
+  Excellent: {
+    bg: "bg-emerald-100",
+    text: "text-emerald-700",
+    dot: "bg-emerald-500",
   },
 
   Strong: {
@@ -95,40 +73,40 @@ const statusStyles: Record<
     dot: "bg-green-500",
   },
 
-  Implemented: {
-    bg: "bg-emerald-100",
-    text: "text-emerald-700",
-    dot: "bg-emerald-500",
+  Moderate: {
+    bg: "bg-yellow-100",
+    text: "text-yellow-700",
+    dot: "bg-yellow-500",
   },
 
-  Operational: {
-    bg: "bg-indigo-100",
-    text: "text-indigo-700",
-    dot: "bg-indigo-500",
+  Low: {
+    bg: "bg-lime-100",
+    text: "text-lime-700",
+    dot: "bg-lime-500",
   },
 
-  Strategic: {
-    bg: "bg-violet-100",
-    text: "text-violet-700",
-    dot: "bg-violet-500",
-  },
-
-  Executive: {
-    bg: "bg-sky-100",
-    text: "text-sky-700",
-    dot: "bg-sky-500",
-  },
-
-  Advisory: {
+  High: {
     bg: "bg-orange-100",
     text: "text-orange-700",
     dot: "bg-orange-500",
   },
 
-  Planning: {
-    bg: "bg-slate-100",
-    text: "text-slate-700",
-    dot: "bg-slate-500",
+  Critical: {
+    bg: "bg-red-100",
+    text: "text-red-700",
+    dot: "bg-red-500",
+  },
+
+  "On Track": {
+    bg: "bg-emerald-100",
+    text: "text-emerald-700",
+    dot: "bg-emerald-500",
+  },
+
+  "At Risk": {
+    bg: "bg-amber-100",
+    text: "text-amber-700",
+    dot: "bg-amber-500",
   },
 
   Completed: {
@@ -137,34 +115,16 @@ const statusStyles: Record<
     dot: "bg-emerald-500",
   },
 
-  Paused: {
-    bg: "bg-yellow-100",
-    text: "text-yellow-700",
-    dot: "bg-yellow-500",
+  Planned: {
+    bg: "bg-sky-100",
+    text: "text-sky-700",
+    dot: "bg-sky-500",
   },
 
-  Archived: {
-    bg: "bg-gray-100",
-    text: "text-gray-700",
-    dot: "bg-gray-500",
-  },
-
-  Low: {
-    bg: "bg-green-100",
-    text: "text-green-700",
-    dot: "bg-green-500",
-  },
-
-  Medium: {
-    bg: "bg-yellow-100",
-    text: "text-yellow-700",
-    dot: "bg-yellow-500",
-  },
-
-  High: {
-    bg: "bg-red-100",
-    text: "text-red-700",
-    dot: "bg-red-500",
+  Neutral: {
+    bg: "bg-slate-100",
+    text: "text-slate-700",
+    dot: "bg-slate-500",
   },
 };
 
@@ -172,13 +132,7 @@ export default function StatusBadge({
   status,
   className = "",
 }: StatusBadgeProps) {
-  const style =
-    statusStyles[status] ??
-    {
-      bg: "bg-slate-100",
-      text: "text-slate-700",
-      dot: "bg-slate-500",
-    };
+  const style = statusStyles[status];
 
   return (
     <span

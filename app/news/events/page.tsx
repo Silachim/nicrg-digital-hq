@@ -2,11 +2,7 @@ import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Card from "@/components/ui/Card";
 
-import {
-  CalendarDays,
-  Users,
-  Presentation,
-} from "lucide-react";
+import { CalendarDays } from "lucide-react";
 
 const events = [
   "Research Conferences",
@@ -40,9 +36,7 @@ export default function EventsPage() {
             <Card key={event}>
               <CalendarDays className="h-10 w-10 text-emerald-700" />
 
-              <h3 className="mt-6 text-xl font-bold">
-                {event}
-              </h3>
+              <h3 className="mt-6 text-xl font-bold">{event}</h3>
 
               <p className="mt-4 leading-8 text-slate-600">
                 Details of upcoming and completed institutional events will
