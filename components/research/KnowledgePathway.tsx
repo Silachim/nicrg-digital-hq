@@ -1,8 +1,22 @@
+/**
+ * --------------------------------------------------------
+ * NICRG Design System (NDS)
+ * Research Module
+ * Component: KnowledgePathway
+ * Version: 2.0.0
+ *
+ * Purpose:
+ * Visualizes NICRG's Knowledge-to-Policy
+ * pathway, illustrating how research is
+ * transformed into societal impact.
+ * --------------------------------------------------------
+ */
+
 import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Card from "@/components/ui/Card";
 
-import { research } from "@/content";
+import { knowledgePathway } from "@/content/research";
 
 import {
   Search,
@@ -25,13 +39,13 @@ export default function KnowledgePathway() {
   return (
     <Section background="white">
       <SectionHeader
-        badge={research.pathway.badge}
-        title={research.pathway.title}
-        description={research.pathway.description}
+        badge={knowledgePathway.badge}
+        title={knowledgePathway.title}
+        description={knowledgePathway.description}
       />
 
       <div className="mt-20 grid gap-8 lg:grid-cols-5">
-        {research.pathway.steps.map((step, index) => {
+        {knowledgePathway.steps.map((step, index) => {
           const Icon =
             iconMap[step.icon as keyof typeof iconMap];
 
@@ -49,7 +63,7 @@ export default function KnowledgePathway() {
                   STEP {step.number}
                 </p>
 
-                <h3 className="mt-3 text-2xl font-bold">
+                <h3 className="mt-3 text-2xl font-bold text-slate-900">
                   {step.title}
                 </h3>
 
@@ -58,7 +72,7 @@ export default function KnowledgePathway() {
                 </p>
               </Card>
 
-              {index < research.pathway.steps.length - 1 && (
+              {index < knowledgePathway.steps.length - 1 && (
                 <ArrowRight className="absolute -right-7 top-1/2 hidden h-8 w-8 -translate-y-1/2 text-emerald-300 xl:block" />
               )}
             </div>

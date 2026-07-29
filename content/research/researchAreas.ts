@@ -1,0 +1,122 @@
+/**
+ * --------------------------------------------------------
+ * NICRG Research Content
+ * File: researchAreas.ts
+ * Version: 1.0.0
+ *
+ * Purpose:
+ * Master catalogue of research areas under each
+ * Strategic Research Cluster.
+ * --------------------------------------------------------
+ */
+
+export const researchAreas = {
+  clusterA: [
+    "Early Childhood Education",
+    "Basic Education",
+    "Secondary Education",
+    "Higher Education",
+    "Technical & Vocational Education (TVET)",
+    "Teacher Education",
+    "Curriculum & Instruction",
+    "Educational Technology",
+    "STEM Education",
+    "Mathematics Education",
+    "Science Education",
+    "Language & Literacy Education",
+    "Inclusive & Special Education",
+    "Educational Leadership",
+    "Educational Measurement & Evaluation",
+    "Learning Sciences",
+    "Human Capital Development",
+    "Workforce Development",
+    "Education Policy",
+    "Lifelong Learning",
+  ],
+
+  clusterB: [
+    "Public Health",
+    "Healthcare Systems",
+    "Mental Health",
+    "Community Health",
+    "Health Policy",
+    "Health Informatics",
+    "Epidemiology",
+    "Nutrition",
+    "Maternal & Child Health",
+    "Security Studies",
+    "Peace & Conflict Studies",
+    "Crime Prevention",
+    "Social Protection",
+    "Gender Studies",
+    "Youth Development",
+    "Child Protection",
+    "Disability Studies",
+    "Migration",
+    "Community Resilience",
+    "Social Development",
+  ],
+
+  clusterC: [
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Data Science",
+    "Cybersecurity",
+    "Software Engineering",
+    "Information Systems",
+    "Digital Transformation",
+    "Internet of Things",
+    "Robotics",
+    "Climate Change",
+    "Environmental Sustainability",
+    "Renewable Energy",
+    "GIS & Remote Sensing",
+    "Green Technology",
+    "Smart Cities",
+    "STEM Innovation",
+    "Biotechnology",
+    "Emerging Technologies",
+  ],
+
+  clusterD: [
+    "Economics",
+    "Development Economics",
+    "Entrepreneurship",
+    "SME Development",
+    "Innovation Policy",
+    "Financial Inclusion",
+    "Public Administration",
+    "Governance",
+    "Public Policy",
+    "Agriculture",
+    "Food Security",
+    "Industrial Development",
+    "Taxation",
+    "Public Finance",
+    "Corporate Governance",
+    "Business Management",
+    "Regional Development",
+    "Trade & Investment",
+  ],
+
+  clusterE: [
+    "Community Development",
+    "Local Governance",
+    "Volunteerism",
+    "Civil Society",
+    "Social Innovation",
+    "Community Education",
+    "Community Leadership",
+    "Capacity Building",
+    "Poverty Reduction",
+    "Rural Development",
+    "Urban Development",
+    "Youth Empowerment",
+    "Women Empowerment",
+    "Faith-Based Development",
+    "NGO Management",
+    "Community Partnerships",
+    "Sustainable Livelihoods",
+    "Social Inclusion",
+  ],
+} as const;

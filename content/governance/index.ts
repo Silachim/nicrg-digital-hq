@@ -1,8 +1,18 @@
+/**
+ * --------------------------------------------------------
+ * NICRG Governance Content
+ * File: index.ts
+ * Version: 2.0.0
+ *
+ * Purpose:
+ * Central export for the Governance module.
+ * --------------------------------------------------------
+ */
+
 import { hero } from "./hero";
 import { mission } from "./mission";
 import { philosophy } from "./philosophy";
 import { structure } from "./structure";
-import { leadership } from "./leadership";
 import { council } from "./council";
 import { committees } from "./committees";
 import { framework } from "./framework";
@@ -17,8 +27,7 @@ export const governance = {
   mission,
   philosophy,
   structure,
-  leadership,
- council,
+  council,
   committees,
   framework,
   dashboard,

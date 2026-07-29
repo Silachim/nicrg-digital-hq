@@ -1,16 +1,17 @@
 import ExecutiveDashboard from "@/components/dashboard/ExecutiveDashboard";
-import { research } from "@/content";
+
+import { researchDashboard } from "@/content/research";
 
 export default function ResearchDashboard() {
   return (
     <ExecutiveDashboard
-      badge={research.dashboard.badge}
-      title={research.dashboard.title}
-      description={research.dashboard.description}
-      metrics={research.dashboard.metrics}
-      indicators={research.dashboard.indicators}
-      outlook={research.dashboard.outlook}
-      footer={research.dashboard.footer}
+      badge={researchDashboard.badge}
+      title={researchDashboard.title}
+      description={researchDashboard.description}
+      metrics={researchDashboard.keyMetrics}
+      indicators={researchDashboard.performanceIndicators}
+      outlook={researchDashboard.outlook}
+      footer={researchDashboard.summary}
     />
   );
 }

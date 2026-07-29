@@ -5,6 +5,7 @@ import {
   Identity,
   OurStory,
   VisionMission,
+  Leadership, 
   CoreValues,
   Roadmap,
   AboutCTA,
@@ -33,7 +34,7 @@ export default function AboutPage() {
         },
         {
           title: "Leadership",
-          href: "/leadership",
+          href: "/about#Leadership",
         },
         {
           title: "Governance",
@@ -51,6 +52,7 @@ export default function AboutPage() {
         <OurStory />
         <VisionMission />
         <CoreValues />
+        <Leadership/>
         <Roadmap />
         <AboutCTA />
       </main>

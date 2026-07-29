@@ -1,7 +1,20 @@
+/**
+ * --------------------------------------------------------
+ * NICRG Design System (NDS)
+ * Research Component
+ * Component: ResearchClusters
+ * Version: 2.0.0
+ *
+ * Purpose:
+ * Displays NICRG's five Strategic Research
+ * Clusters with research area previews.
+ * --------------------------------------------------------
+ */
+
 import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
 
-import { research } from "@/content";
+import { strategicClusters } from "@/content/research/strategicClusters";
 
 import ResearchClusterCard from "./ResearchClusterCard";
 
@@ -31,28 +44,38 @@ const colorMap = {
 
 export default function ResearchClusters() {
   return (
-    <Section background="slate">
+    <Section
+      id="research-clusters"
+      background="slate"
+    >
       <SectionHeader
-        badge={research.clusters.badge}
-        title={research.clusters.title}
-        description={research.clusters.description}
+        badge={strategicClusters.badge}
+        title={strategicClusters.title}
+        description={strategicClusters.description}
       />
 
       <div className="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-        {research.clusters.items.map((cluster) => {
+        {strategicClusters.items.map((cluster) => {
           const Icon =
-            iconMap[cluster.icon as keyof typeof iconMap];
+            iconMap[
+              cluster.icon as keyof typeof iconMap
+            ];
 
           const accentColor =
-            colorMap[cluster.color as keyof typeof colorMap];
+            colorMap[
+              cluster.color as keyof typeof colorMap
+            ];
 
           return (
             <ResearchClusterCard
-              key={cluster.title}
+              key={cluster.id}
               cluster={cluster.title}
               shortName={cluster.short}
               description={cluster.description}
+              director={cluster.director}
+              researchAreas={cluster.researchAreas}
               accentColor={accentColor}
+              href={cluster.href}
               icon={<Icon className="h-8 w-8" />}
             />
           );

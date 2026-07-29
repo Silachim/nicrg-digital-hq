@@ -1,18 +1,28 @@
 import type { DashboardStatus } from "./types";
 
 type StatusBadgeProps = {
-  status: DashboardStatus;
+  status: DashboardStatus | string;
   className?: string;
 };
 
 const statusStyles: Record<
-  DashboardStatus,
+  string,
   {
     bg: string;
     text: string;
     dot: string;
   }
 > = {
+  /* ======================================================
+     Research Lifecycle
+  ====================================================== */
+
+  Operational: {
+    bg: "bg-emerald-100",
+    text: "text-emerald-700",
+    dot: "bg-emerald-500",
+  },
+
   Active: {
     bg: "bg-emerald-100",
     text: "text-emerald-700",
@@ -55,11 +65,63 @@ const statusStyles: Record<
     dot: "bg-rose-500",
   },
 
+  Pipeline: {
+    bg: "bg-orange-100",
+    text: "text-orange-700",
+    dot: "bg-orange-500",
+  },
+
+  Recruiting: {
+    bg: "bg-violet-100",
+    text: "text-violet-700",
+    dot: "bg-violet-500",
+  },
+
+  Planning: {
+    bg: "bg-sky-100",
+    text: "text-sky-700",
+    dot: "bg-sky-500",
+  },
+
+  Planned: {
+    bg: "bg-sky-100",
+    text: "text-sky-700",
+    dot: "bg-sky-500",
+  },
+
+  Pending: {
+    bg: "bg-yellow-100",
+    text: "text-yellow-700",
+    dot: "bg-yellow-500",
+  },
+
+  Proposed: {
+    bg: "bg-blue-100",
+    text: "text-blue-700",
+    dot: "bg-blue-500",
+  },
+
   Implemented: {
     bg: "bg-emerald-100",
     text: "text-emerald-700",
     dot: "bg-emerald-500",
   },
+
+  Completed: {
+    bg: "bg-emerald-100",
+    text: "text-emerald-700",
+    dot: "bg-emerald-500",
+  },
+
+  Archived: {
+    bg: "bg-slate-100",
+    text: "text-slate-700",
+    dot: "bg-slate-500",
+  },
+
+  /* ======================================================
+     Performance Ratings
+  ====================================================== */
 
   Excellent: {
     bg: "bg-emerald-100",
@@ -97,6 +159,10 @@ const statusStyles: Record<
     dot: "bg-red-500",
   },
 
+  /* ======================================================
+     Strategic Monitoring
+  ====================================================== */
+
   "On Track": {
     bg: "bg-emerald-100",
     text: "text-emerald-700",
@@ -109,16 +175,16 @@ const statusStyles: Record<
     dot: "bg-amber-500",
   },
 
-  Completed: {
-    bg: "bg-emerald-100",
-    text: "text-emerald-700",
-    dot: "bg-emerald-500",
+  Delayed: {
+    bg: "bg-red-100",
+    text: "text-red-700",
+    dot: "bg-red-500",
   },
 
-  Planned: {
-    bg: "bg-sky-100",
-    text: "text-sky-700",
-    dot: "bg-sky-500",
+  Review: {
+    bg: "bg-cyan-100",
+    text: "text-cyan-700",
+    dot: "bg-cyan-500",
   },
 
   Neutral: {
@@ -132,7 +198,7 @@ export default function StatusBadge({
   status,
   className = "",
 }: StatusBadgeProps) {
-  const style = statusStyles[status];
+  const style = statusStyles[status] ?? statusStyles.Neutral;
 
   return (
     <span
@@ -146,6 +212,7 @@ export default function StatusBadge({
         text-xs
         font-semibold
         tracking-wide
+        transition-colors
         ${style.bg}
         ${style.text}
         ${className}

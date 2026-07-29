@@ -1,55 +1,71 @@
+/**
+ * --------------------------------------------------------
+ * NICRG Design System (NDS)
+ * Research Module
+ * Component: ResearchPhilosophy
+ * Version: 2.0.0
+ *
+ * Purpose:
+ * Presents NICRG's research philosophy and
+ * the four foundational pillars that guide
+ * interdisciplinary research.
+ * --------------------------------------------------------
+ */
+
 import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Card from "@/components/ui/Card";
 import Icon from "@/components/ui/Icon";
 
-import { research } from "@/content";
+import { philosophy } from "@/content/research";
 
 import {
   Search,
   Lightbulb,
-  Scale,
-  ArrowRightCircle,
+  ShieldCheck,
+  ArrowRightLeft,
 } from "lucide-react";
 
-const icons = [
-  Search,
-  Lightbulb,
-  Scale,
-  ArrowRightCircle,
-];
+const iconMap = {
+  reveal: Search,
+  empower: Lightbulb,
+  challenge: ShieldCheck,
+  transform: ArrowRightLeft,
+};
 
 export default function ResearchPhilosophy() {
   return (
-    <Section background="white">
+    <Section background="slate">
       <SectionHeader
-        badge={research.philosophy.badge}
-        title={research.philosophy.title}
-        description={research.philosophy.description}
+        badge={philosophy.badge}
+        title={philosophy.title}
+        description={philosophy.description}
       />
 
       <div className="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-4">
-        {research.philosophy.identities.map((identity, index) => {
-          const LucideIcon = icons[index];
+        {philosophy.identities.map((item) => {
+          const IconComponent =
+            iconMap[item.title.toLowerCase() as keyof typeof iconMap] ??
+            Search;
 
           return (
             <Card
-              key={identity.title}
+              key={item.title}
               className="h-full text-center"
             >
-              <div className="mx-auto mb-6 inline-flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-100">
                 <Icon
-                  icon={LucideIcon}
-                  className="text-emerald-700"
+                  icon={IconComponent}
+                  className="h-8 w-8 text-emerald-700"
                 />
               </div>
 
-              <h3 className="text-2xl font-bold text-slate-900">
-                {identity.title}
+              <h3 className="mt-6 text-2xl font-bold text-slate-900">
+                {item.title}
               </h3>
 
               <p className="mt-4 leading-8 text-slate-600">
-                {identity.description}
+                {item.description}
               </p>
             </Card>
           );
