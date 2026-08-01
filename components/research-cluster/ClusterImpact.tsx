@@ -3,7 +3,7 @@
  * NICRG Design System (NDS)
  * Research Clusters Module
  * Component: ClusterImpact
- * Version: 1.0.0
+ * Version: 1.1.0
  *
  * Purpose:
  * Demonstrates the anticipated and measurable
@@ -19,56 +19,44 @@ import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 
 import {
-  Target,
   Landmark,
-  Users,
-  Globe2,
   GraduationCap,
+  Users,
   Lightbulb,
+  Globe2,
+  BriefcaseBusiness,
+  ShieldCheck,
+  Building2,
   ArrowRight,
+  Target,
 } from "lucide-react";
+
+const impactIcons = {
+  policy: Landmark,
+  education: GraduationCap,
+  society: Users,
+  innovation: Lightbulb,
+  capacity: BriefcaseBusiness,
+  equity: ShieldCheck,
+  institution: Building2,
+  global: Globe2,
+} as const;
 
 type ImpactArea = {
   id: string;
-
   title: string;
-
   description: string;
-
   beneficiaries: string[];
-
-  icon:
-    | "policy"
-    | "education"
-    | "society"
-    | "innovation"
-    | "global";
+  icon: keyof typeof impactIcons;
 };
 
 type ClusterImpactProps = {
   badge: string;
-
   title: string;
-
   description: string;
-
   impactAreas: ImpactArea[];
-
   sdgs: string[];
-
   longTermVision: string;
-};
-
-const iconMap = {
-  policy: Landmark,
-
-  education: GraduationCap,
-
-  society: Users,
-
-  innovation: Lightbulb,
-
-  global: Globe2,
 };
 
 export default function ClusterImpact({
@@ -92,18 +80,16 @@ export default function ClusterImpact({
 
       <div className="mx-auto mt-8 max-w-5xl text-center">
         <p className="text-lg leading-9 text-slate-600">
-          Every Strategic Research Cluster exists to
-          generate measurable improvements in policy,
-          institutions, education, innovation,
-          economic development, and community
-          wellbeing through rigorous interdisciplinary
-          research and evidence-informed practice.
+          Every Strategic Research Cluster exists to generate measurable
+          improvements in policy, institutions, education, innovation,
+          economic development, and community wellbeing through rigorous
+          interdisciplinary research and evidence-informed practice.
         </p>
       </div>
 
       <div className="mt-16 grid gap-8 lg:grid-cols-2">
         {impactAreas.map((impact) => {
-          const Icon = iconMap[impact.icon];
+          const Icon = impactIcons[impact.icon] ?? Globe2;
 
           return (
             <Card
@@ -143,7 +129,6 @@ export default function ClusterImpact({
 
                   <div className="mt-8 flex items-center gap-2 font-semibold text-emerald-700">
                     <ArrowRight className="h-5 w-5" />
-
                     Expected Long-Term Impact
                   </div>
                 </div>
@@ -175,13 +160,11 @@ export default function ClusterImpact({
           </div>
 
           <p className="mt-8 leading-8 text-slate-600">
-            Research conducted within this Strategic
-            Research Cluster contributes directly to
-            Nigeria's national development priorities
-            while supporting the United Nations
-            Sustainable Development Goals through
-            interdisciplinary knowledge generation,
-            innovation, and evidence-informed policy.
+            Research conducted within this Strategic Research Cluster
+            contributes directly to Nigeria's national development priorities
+            while supporting the United Nations Sustainable Development Goals
+            through interdisciplinary knowledge generation, innovation, and
+            evidence-informed policy.
           </p>
         </Card>
 

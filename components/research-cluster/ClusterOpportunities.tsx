@@ -26,6 +26,11 @@ import {
   Landmark,
   DollarSign,
   ArrowRight,
+  BookOpen,
+  Building2,
+  HeartHandshake,
+  CircleHelp,
+  Microscope,
 } from "lucide-react";
 
 type Opportunity = {
@@ -33,15 +38,7 @@ type Opportunity = {
 
   title: string;
 
-  category:
-    | "Research Fellowship"
-    | "Postdoctoral Fellowship"
-    | "Graduate Research"
-    | "Internship"
-    | "Collaboration"
-    | "Consultancy"
-    | "Research Grant"
-    | "Volunteer";
+  category: string;
 
   description: string;
 
@@ -60,7 +57,7 @@ type ClusterOpportunitiesProps = {
   opportunities: Opportunity[];
 };
 
-const categoryIcons = {
+const categoryIcons: Record<string, React.ComponentType<{ className?: string }>> = {
   "Research Fellowship": GraduationCap,
 
   "Postdoctoral Fellowship": GraduationCap,
@@ -76,16 +73,41 @@ const categoryIcons = {
   "Research Grant": DollarSign,
 
   Volunteer: Users,
+
+  // New categories used across NICRG
+
+  "Research Partnership": Handshake,
+
+  Funding: DollarSign,
+
+  "Academic Exchange": Building2,
+
+  Students: GraduationCap,
+
+  Training: BookOpen,
+
+  Policy: Landmark,
+
+  Workshop: BookOpen,
+
+  Seminar: BookOpen,
+
+  Conference: Users,
+
+  Innovation: Microscope,
+
+  CapacityBuilding: GraduationCap,
+
+  CommunityEngagement: HeartHandshake,
 };
 
-const statusColors = {
+const statusColors: Record<string, "emerald" | "amber" | "blue"> = {
   Open: "emerald",
 
   Upcoming: "amber",
 
   Planned: "blue",
 };
-
 export default function ClusterOpportunities({
   badge,
   title,
@@ -118,7 +140,7 @@ export default function ClusterOpportunities({
       <div className="mt-16 grid gap-8 lg:grid-cols-2">
         {opportunities.map((item) => {
           const Icon =
-            categoryIcons[item.category];
+  categoryIcons[item.category] ?? CircleHelp;
 
           return (
             <Card
@@ -137,8 +159,8 @@ export default function ClusterOpportunities({
                     </Badge>
 
                     <Badge
-                      variant={statusColors[item.status]}
-                    >
+  variant={statusColors[item.status] ?? "blue"}
+>
                       {item.status}
                     </Badge>
                   </div>

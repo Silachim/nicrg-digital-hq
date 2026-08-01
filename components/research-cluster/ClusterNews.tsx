@@ -3,13 +3,10 @@
  * NICRG Design System (NDS)
  * Research Clusters Module
  * Component: ClusterNews
- * Version: 1.0.0
+ * Version: 2.0.0
  *
- * Purpose:
- * Displays news, announcements, conferences,
- * workshops, funding calls, publications,
- * seminars, and other activities related to
- * a Strategic Research Cluster.
+ * Generic implementation for all Strategic
+ * Research Clusters.
  * --------------------------------------------------------
  */
 
@@ -26,61 +23,36 @@ import {
   HandCoins,
   BookOpen,
   ArrowRight,
+  Microscope,
 } from "lucide-react";
-
-type NewsCategory =
-  | "Announcement"
-  | "Conference"
-  | "Workshop"
-  | "Seminar"
-  | "Funding Call"
-  | "Publication"
-  | "Event";
 
 type ClusterNewsItem = {
   id: string;
-
   title: string;
-
   summary: string;
-
-  category: NewsCategory;
-
+  category: string;
   date: string;
-
   featured?: boolean;
-
   url?: string;
 };
 
 type ClusterNewsProps = {
   badge: string;
-
   title: string;
-
   description: string;
-
   news: ClusterNewsItem[];
 };
 
-const iconMap: Record<
-  NewsCategory,
-  typeof Newspaper
-> = {
+const iconMap = {
   Announcement: Megaphone,
-
   Conference: GraduationCap,
-
   Workshop: GraduationCap,
-
   Seminar: BookOpen,
-
+  Symposium: BookOpen,
   "Funding Call": HandCoins,
-
   Publication: Newspaper,
-
   Event: CalendarDays,
-};
+} as const;
 
 export default function ClusterNews({
   badge,
@@ -89,10 +61,7 @@ export default function ClusterNews({
   news,
 }: ClusterNewsProps) {
   return (
-    <Section
-      id="cluster-news"
-      background="white"
-    >
+    <Section id="cluster-news" background="white">
       <SectionHeader
         badge={badge}
         title={title}
@@ -112,7 +81,9 @@ export default function ClusterNews({
 
       <div className="mt-16 space-y-8">
         {news.map((item) => {
-          const Icon = iconMap[item.category];
+          const Icon =
+            iconMap[item.category as keyof typeof iconMap] ??
+            Microscope;
 
           return (
             <Card
@@ -159,7 +130,6 @@ export default function ClusterNews({
                       className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 font-semibold text-white transition hover:bg-emerald-700"
                     >
                       Read More
-
                       <ArrowRight className="h-5 w-5" />
                     </a>
                   ) : (
@@ -188,9 +158,8 @@ export default function ClusterNews({
               regularly publish announcements,
               conferences, workshops, seminars,
               funding opportunities, research
-              achievements, policy engagements, and
-              institutional updates as programmes and
-              partnerships continue to expand.
+              achievements, policy engagements,
+              publications, and institutional updates.
             </p>
           </Card>
         </div>
@@ -206,8 +175,9 @@ export default function ClusterNews({
 
           <p className="mt-4 leading-8 text-slate-600">
             Follow conferences, seminars,
-            workshops, symposiums, webinars, and
-            public lectures organized by the cluster.
+            workshops, symposiums, webinars,
+            and public lectures organized by
+            the cluster.
           </p>
         </Card>
 
@@ -249,12 +219,13 @@ export default function ClusterNews({
 
         <p className="mx-auto mt-6 max-w-5xl text-lg leading-9 text-emerald-50">
           The Cluster News Centre serves as the
-          primary communication platform for sharing
-          research activities, strategic
+          primary communication platform for
+          sharing research activities,
           collaborations, funding announcements,
-          capacity-building programmes, publications,
-          and institutional developments across the
-          NICRG research ecosystem.
+          capacity-building programmes,
+          publications, and institutional
+          developments across the NICRG
+          research ecosystem.
         </p>
       </div>
     </Section>

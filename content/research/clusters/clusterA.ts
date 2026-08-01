@@ -6764,5 +6764,671 @@ export const whitePapers: T.ClusterWhitePapers = {
   },
 
 };
+/* =====================================================================
+   Educational Resources
+===================================================================== */
 
+export const educationalResources: T.ClusterEducationalResources = {
+
+  badge: "Educational Resources",
+
+  title: "Educational Resources & Learning Materials",
+
+  description:
+    "Cluster A develops evidence-informed educational resources that support teaching, learning, curriculum implementation, professional development, and knowledge dissemination across diverse educational settings.",
+
+  resources: [
+
+    {
+
+      id: "resource-template-001",
+
+      title: "Future Educational Resource",
+
+      description:
+        "Educational resource description will be added upon publication.",
+
+      resourceType: "Teaching Guide",
+
+      audience: [
+
+        "Teachers",
+
+        "School Leaders",
+
+        "Researchers",
+
+      ],
+
+      publicationYear: 2027,
+
+      status: "Planned",
+
+      format: "PDF",
+
+      language: "English",
+
+      downloadable: false,
+
+      openAccess: true,
+
+      url: "",
+
+      doi: "",
+
+      keywords: [
+
+        "Education",
+
+        "Teaching",
+
+        "Learning",
+
+      ],
+
+      researchThemes: [
+
+        "Learning, Teaching & Curriculum Innovation",
+
+      ],
+
+      relatedProjects: [
+
+        "Future of Basic Education in Nigeria",
+
+      ],
+
+      relatedPublications: [],
+
+      sdgs: [
+
+        "SDG 4",
+
+      ],
+
+    },
+
+  ],
+
+  categories: [
+
+    {
+
+      id: "curriculum-frameworks",
+
+      title: "Curriculum Frameworks",
+
+      description:
+        "Evidence-informed curriculum models, implementation frameworks, and curriculum design resources.",
+
+    },
+
+    {
+
+      id: "teaching-guides",
+
+      title: "Teaching Guides",
+
+      description:
+        "Practical instructional guides that support classroom teaching and effective pedagogy.",
+
+    },
+
+    {
+
+      id: "lesson-plans",
+
+      title: "Lesson Plans",
+
+      description:
+        "Ready-to-use lesson plans aligned with research-based instructional practices.",
+
+    },
+
+    {
+
+      id: "assessment-tools",
+
+      title: "Assessment Instruments",
+
+      description:
+        "Assessment frameworks, rubrics, diagnostic tools, and evaluation resources.",
+
+    },
+
+    {
+
+      id: "professional-development",
+
+      title: "Professional Development",
+
+      description:
+        "Training manuals, facilitator guides, workshop materials, and continuing professional learning resources.",
+
+    },
+
+    {
+
+      id: "toolkits",
+
+      title: "Implementation Toolkits",
+
+      description:
+        "Evidence-informed toolkits supporting programme implementation and institutional improvement.",
+
+    },
+
+    {
+
+      id: "multimedia",
+
+      title: "Multimedia Resources",
+
+      description:
+        "Videos, presentations, infographics, animations, and digital learning materials.",
+
+    },
+
+    {
+
+      id: "oer",
+
+      title: "Open Educational Resources",
+
+      description:
+        "Openly licensed educational resources supporting equitable access to quality learning materials.",
+
+    },
+
+  ],
+
+  publicationPolicy: {
+
+    evidenceBased: true,
+
+    accessibilityRequired: true,
+
+    openAccessPreferred: true,
+
+    periodicUpdatesSupported: true,
+
+    multilingualSupportEncouraged: true,
+
+    qualityReviewRequired: true,
+
+  },
+
+  metrics: {
+
+    totalResources: 0,
+
+    curriculumFrameworks: 0,
+
+    teachingGuides: 0,
+
+    lessonPlans: 0,
+
+    assessmentTools: 0,
+
+    professionalDevelopmentResources: 0,
+
+    implementationToolkits: 0,
+
+    multimediaResources: 0,
+
+    openEducationalResources: 0,
+
+    downloads: 0,
+
+  },
+
+};
+/* =====================================================================
+   Practice Guides
+===================================================================== */
+
+export const practiceGuides: T.ClusterPracticeGuides = {
+
+  badge: "Practice Guides",
+
+  title: "Practice Guides & Implementation Manuals",
+
+  description:
+    "Cluster A develops evidence-informed practice guides that translate research into actionable strategies for educators, school leaders, policymakers, researchers, community organizations, and development partners.",
+
+  guides: [
+
+    {
+
+      id: "guide-template-001",
+
+      guideNumber: "NICRG-PG-2027-001",
+
+      title: "Future Practice Guide",
+
+      description:
+        "This guide provides practical, step-by-step recommendations for implementing research-informed practices.",
+
+      guideType: "Implementation Guide",
+
+      publicationYear: 2027,
+
+      version: "1.0",
+
+      status: "Planned",
+
+      audience: [
+
+        "Teachers",
+
+        "School Leaders",
+
+        "Policy Makers",
+
+      ],
+
+      objectives: [
+
+        "Improve implementation quality",
+
+        "Promote evidence-informed practice",
+
+        "Support continuous improvement",
+
+      ],
+
+      implementationSteps: [
+
+        "Assess local context",
+
+        "Develop implementation plan",
+
+        "Provide stakeholder training",
+
+        "Monitor progress",
+
+        "Evaluate outcomes",
+
+      ],
+
+      successIndicators: [
+
+        "Improved implementation fidelity",
+
+        "Enhanced stakeholder engagement",
+
+        "Measurable learning outcomes",
+
+      ],
+
+      relatedProjects: [
+
+        "Future of Basic Education in Nigeria",
+
+      ],
+
+      relatedResources: [],
+
+      relatedPublications: [],
+
+      researchThemes: [
+
+        "Learning, Teaching & Curriculum Innovation",
+
+      ],
+
+      sdgs: [
+
+        "SDG 4",
+
+      ],
+
+      downloadable: false,
+
+      openAccess: true,
+
+      doi: "",
+
+      url: "",
+
+    },
+
+  ],
+
+  categories: [
+
+    {
+
+      id: "classroom",
+
+      title: "Classroom Practice Guides",
+
+      description:
+        "Guides supporting effective classroom instruction, learner engagement, and evidence-based pedagogy.",
+
+    },
+
+    {
+
+      id: "school-improvement",
+
+      title: "School Improvement Guides",
+
+      description:
+        "Resources supporting institutional improvement, quality assurance, and school transformation.",
+
+    },
+
+    {
+
+      id: "curriculum",
+
+      title: "Curriculum Implementation Guides",
+
+      description:
+        "Guides that support successful implementation of curriculum reforms and instructional programmes.",
+
+    },
+
+    {
+
+      id: "teacher-coaching",
+
+      title: "Teacher Coaching Guides",
+
+      description:
+        "Professional coaching resources that strengthen instructional practice and continuous teacher development.",
+
+    },
+
+    {
+
+      id: "leadership",
+
+      title: "Leadership Practice Guides",
+
+      description:
+        "Guidance for educational leaders on governance, strategic planning, organizational leadership, and change management.",
+
+    },
+
+    {
+
+      id: "monitoring",
+
+      title: "Monitoring & Evaluation Guides",
+
+      description:
+        "Frameworks and tools supporting programme monitoring, evaluation, and evidence-based decision-making.",
+
+    },
+
+    {
+
+      id: "community",
+
+      title: "Community Engagement Guides",
+
+      description:
+        "Guides supporting partnerships with parents, communities, civil society, and local stakeholders.",
+
+    },
+
+    {
+
+      id: "best-practices",
+
+      title: "Best Practice Handbooks",
+
+      description:
+        "Collections of proven practices, case studies, lessons learned, and implementation models.",
+
+    },
+
+  ],
+
+  publicationPolicy: {
+
+    evidenceBased: true,
+
+    fieldValidated: true,
+
+    practitionerReviewed: true,
+
+    implementationFocused: true,
+
+    periodicallyUpdated: true,
+
+    openAccessPreferred: true,
+
+  },
+
+  metrics: {
+
+    totalGuides: 0,
+
+    classroomGuides: 0,
+
+    schoolImprovementGuides: 0,
+
+    curriculumGuides: 0,
+
+    coachingGuides: 0,
+
+    leadershipGuides: 0,
+
+    monitoringGuides: 0,
+
+    communityGuides: 0,
+
+    bestPracticeHandbooks: 0,
+
+    downloads: 0,
+
+  },
+
+};
+/* =====================================================================
+   Research Datasets
+===================================================================== */
+
+export const researchDatasets: T.ClusterResearchDatasets = {
+
+  badge: "Research Datasets",
+
+  title: "Research Datasets & Open Data",
+
+  description:
+    "Cluster A promotes responsible open science by publishing well-documented research datasets that support transparency, reproducibility, collaboration, and evidence-informed decision-making.",
+
+  datasets: [
+
+    {
+
+      id: "dataset-template-001",
+
+      datasetNumber: "NICRG-DS-2027-001",
+
+      title: "Future Research Dataset",
+
+      description:
+        "Dataset description will be provided following project completion and data curation.",
+
+      version: "1.0",
+
+      publicationYear: 2027,
+
+      status: "Planned",
+
+      principalInvestigator: "Lead Researcher",
+
+      contributors: [
+
+        "Research Team",
+
+      ],
+
+      relatedProjects: [
+
+        "Future of Basic Education in Nigeria",
+
+      ],
+
+      relatedPublications: [],
+
+      researchThemes: [
+
+        "Learning, Teaching & Curriculum Innovation",
+
+      ],
+
+      methodology:
+        "Detailed methodology describing data collection procedures, sampling, instruments, processing, and validation.",
+
+      dataCollectionPeriod: {
+
+        start: "2026-01-01",
+
+        end: "2026-12-31",
+
+      },
+
+      geographicCoverage: [
+
+        "Nigeria",
+
+      ],
+
+      variables: [
+
+        "Variable 1",
+
+        "Variable 2",
+
+        "Variable 3",
+
+      ],
+
+      sampleSize: 0,
+
+      fileFormats: [
+
+        "CSV",
+
+        "XLSX",
+
+        "JSON",
+
+      ],
+
+      metadataStandard: "Dublin Core",
+
+      license: "CC BY 4.0",
+
+      accessLevel: "Open",
+
+      doi: "",
+
+      citation:
+
+        "Lead Author. (2027). Future Research Dataset (Version 1.0). National Interdisciplinary Collaborative Research Group.",
+
+      url: "",
+
+      downloadable: false,
+
+      keywords: [
+
+        "Education",
+
+        "Research",
+
+        "Open Science",
+
+      ],
+
+      sdgs: [
+
+        "SDG 4",
+
+      ],
+
+    },
+
+  ],
+
+  accessLevels: [
+
+    {
+
+      id: "open",
+
+      title: "Open Access",
+
+      description:
+        "Freely available datasets that can be downloaded and reused under the specified license.",
+
+    },
+
+    {
+
+      id: "restricted",
+
+      title: "Restricted Access",
+
+      description:
+        "Datasets requiring registration or approval because of ethical or legal considerations.",
+
+    },
+
+    {
+
+      id: "controlled",
+
+      title: "Controlled Access",
+
+      description:
+        "Sensitive datasets requiring formal agreements and ethics approval before access is granted.",
+
+    },
+
+  ],
+
+  publicationPolicy: {
+
+    fairPrinciples: true,
+
+    metadataRequired: true,
+
+    documentationRequired: true,
+
+    ethicsComplianceRequired: true,
+
+    doiSupported: true,
+
+    openSciencePreferred: true,
+
+  },
+
+  metrics: {
+
+    totalDatasets: 0,
+
+    openDatasets: 0,
+
+    restrictedDatasets: 0,
+
+    controlledDatasets: 0,
+
+    downloads: 0,
+
+    citations: 0,
+
+    reuses: 0,
+
+    externalRequests: 0,
+
+  },
+
+};
 

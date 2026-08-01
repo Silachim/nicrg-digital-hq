@@ -21,6 +21,8 @@
 
 export { default as ClusterHero } from "./ClusterHero";
 
+export { default as ClusterNavigation } from "./ClusterNavigation";
+
 export { default as ClusterOverview } from "./ClusterOverview";
 
 export { default as ClusterResearchAreas } from "./ClusterResearchAreas";
